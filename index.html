@@ -247,6 +247,8 @@ img{max-width:100%}
 .sync.live{color:var(--ok)}.sync.offline,.sync.nocode{color:var(--warn)}.sync.connecting{color:var(--muted)}
 .hint{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9;margin:16px 0 0;background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13.5px}
 .hint button{margin-left:auto;white-space:nowrap;flex-shrink:0;font:inherit;background:none;border:1px solid currentColor;color:inherit;border-radius:99px;padding:4px 10px;cursor:pointer}
+.fcard .txb{display:flex;flex-wrap:wrap;gap:6px}
+.fcard .txn2{font-size:12px;color:var(--muted);margin:0}
 .fcard .txn{font-size:12.5px;color:var(--accent);margin:0}
 .pill.acw{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 45%,transparent)}
 .fcard .dist{font-family:var(--f-num);color:var(--teal)}
@@ -722,7 +724,7 @@ function renderGuide(){
       if(nx){const left=s.ms[s.nxt]-st.m;boxes+=`<div class="gbox nx"><span class="lab">다음 일정 · ${mins(left)}</span><span class="val"><span class="num">${nx[0]}</span>${esc(nx[1])}</span><span class="sub2">${esc(nx[3]||'')}</span></div>`}
     }
     const target=nx||cur;boxes+=locBox(di,done?null:target);
-    html=`<div class="gtop"><div class="gtitle">Day ${di+1} · ${d.d} ${d.w}요일 — ${esc(d.title)}</div>${clock}</div><div class="grow">${boxes}</div><div class="gact">${target&&!done?`<a class="btn pri" href="${link(target)}" target="_blank" rel="noopener">${nx?'다음 장소':'지금 장소'} 구글맵 길찾기 ↗</a>`:''}<button class="btn" type="button" id="gtoday">오늘 일정 전체 보기</button><span class="sub2" style="font-size:13px;color:var(--muted)">일몰 17:45 무렵${d.stay?' · 오늘 숙소 '+d.stay:''}</span></div>${tips.length?`<ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
+    html=`<div class="gtop"><div class="gtitle">Day ${di+1} · ${d.d} ${d.w}요일 — ${esc(d.title)}</div>${clock}</div><div class="grow">${boxes}</div><div class="gact">${target&&!done?`<a class="btn pri" href="${link(target)}" target="_blank" rel="noopener">${nx?'다음 장소':'지금 장소'} 구글맵 길찾기 ↗</a>`:''}${uberHome(di+1)?`<a class="btn" href="${uberHome(di+1)}" target="_blank" rel="noopener">숙소로 택시 (Uber) ↗</a>`:''}<button class="btn" type="button" id="gtoday">오늘 일정 전체 보기</button><span class="sub2" style="font-size:13px;color:var(--muted)">일몰 17:45 무렵${d.stay?' · 오늘 숙소 '+d.stay:''}</span></div>${tips.length?`<ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
   }
   g.innerHTML=html+previewBar();bindLoc();
   const gt=document.getElementById('gtoday');if(gt)gt.addEventListener('click',()=>{show(DAYS[di].id,true);document.getElementById('tabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
@@ -1023,12 +1025,15 @@ const TX={'이토만 어민 식당':'첫날 밤 낯선 길이고 줄 서는 인�
 function access(f){const c=FA[f.n];const day=DAYS[f.day-1];if(!c||!day)return null;let d=1e9;[...new Set(day.route)].forEach(k=>{const p=P[k];const x=km([p.lat,p.lon],c);if(x<d)d=x});
   const walk=Math.round(d*1.3/4.5*60),car=Math.max(5,Math.round(d*1.3/30*60/5)*5);
   if(TX[f.n])return{k:'tx',car,why:TX[f.n]};if(walk<=30)return{k:'walk',walk};return{k:'car',car}}
-function uber(f){const c=FA[f.n];return `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${c[0]}&dropoff[longitude]=${c[1]}&dropoff[nickname]=${encodeURIComponent(f.n)}`}
+function uberTo(lat,lon,name){return `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${lat}&dropoff[longitude]=${lon}&dropoff[nickname]=${encodeURIComponent(name)}`}
+function uber(f){const c=FA[f.n];return uberTo(c[0],c[1],f.n)}
+function stayKey(day){return ({1:'senaga',2:'senaga',3:'orion',4:'orion'})[day]}
+function uberHome(day){const k=stayKey(day);if(!k)return '';const p=P[k];const nm=k==='senaga'?'琉球温泉 瀬長島ホテル':'オリオンホテル モトブ';return uberTo(p.lat,p.lon,nm)}
 function accHtml(f){const a=access(f);if(!a)return '';
   if(a.k==='walk')return `<span class="pill acw">도보 약 ${a.walk}분</span>`;
   if(a.k==='car')return `<span class="pill">차 약 ${a.car}분 · 주차 쉬움</span>`;
   return `<span class="pill acc">택시·우버 권장</span>`}
-function txHtml(f){const a=access(f);if(!a||a.k!=='tx')return '';return `<p class="txn">${esc(a.why)}</p><a class="fgo" href="${uber(f)}" target="_blank" rel="noopener">Uber로 택시 부르기 ↗</a>`}
+function txHtml(f){const a=access(f);if(!a||a.k!=='tx')return '';const h=uberHome(f.day);const hn=stayKey(f.day)==='senaga'?'세나가지마 호텔':'오리온 호텔';return `<p class="txn">${esc(a.why)}</p><div class="txb"><a class="fgo" href="${uber(f)}" target="_blank" rel="noopener">가는 길: Uber 택시 ↗</a>${h?`<a class="fgo" href="${h}" target="_blank" rel="noopener">돌아올 때: ${hn}로 ↗</a>`:''}</div><p class="txn2">돌아올 때는 가게 직원에게 「タクシーを呼んでください(택시 불러 주세요)」라고 부탁해도 돼요.</p>`}
 function renderFood(){
   let list=FOOD.filter(f=>(!fsel||f.day===fsel)&&(!ftype||f.t===ftype));
   const dist=f=>LOC.pos&&FA[f.n]?km(LOC.pos,FA[f.n]):null;
