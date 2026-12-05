@@ -292,6 +292,22 @@ img{max-width:100%}
 .sday .mt{font-size:12.5px;color:var(--muted)}
 .sday .kw{font-size:12px;color:var(--muted);text-align:right;font-family:var(--f-num)}
 .sempty{font-size:14px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:14px 16px;margin:0}
+#tix{display:grid;gap:12px;margin-top:4px}
+.tset{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+.tset h3{font-family:var(--f-body);font-size:15px;font-weight:600;margin:0}
+.tset p{margin:0;font-size:13px;color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.tgrid button{font:inherit;font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;display:grid;gap:4px;justify-items:center}
+.tgrid img{width:100%;max-width:140px;height:auto;image-rendering:pixelated}
+.tgrid button span{color:#333}
+#qrview{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+#qrview[hidden]{display:none}
+.qrbox{background:#fff;color:#111;border-radius:16px;padding:16px;width:min(420px,100%);display:grid;gap:12px}
+.qrtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qrbox img{width:100%;height:auto;image-rendering:pixelated;background:#fff}
+.qrnav{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-num)}
+.qrbox button{white-space:nowrap;font:inherit;font-size:15px;border:1px solid #ccc;background:#f4f4f4;color:#111;border-radius:99px;padding:8px 14px;cursor:pointer}
+.qrbox p{margin:0;font-size:13px;color:#555;text-align:center}
 </style>
 </head>
 <body>
@@ -401,7 +417,9 @@ img{max-width:100%}
 <section class="block" id="notes" hidden>
   <div class="shead"><h2>예약 번호</h2><p>가족 공유 저장소에만 있는 정보예요. 숫자를 길게 누르면 복사할 수 있어요.</p></div>
   <ul class="nlist"></ul>
+  <div id="tix"></div>
 </section>
+<div id="qrview" hidden role="dialog" aria-modal="true" aria-label="입장권 QR"><div class="qrbox"><div class="qrtop"><b id="qrtitle"></b><button type="button" id="qrclose">닫기</button></div><img id="qrimg" alt=""><div class="qrnav"><button type="button" id="qrprev">‹ 이전</button><span id="qrnum"></span><button type="button" id="qrnext">다음 ›</button></div><p>화면 밝기를 최대로 올리고 리더기에 대 주세요.</p></div></div>
 
 <div class="hint" id="installhint" hidden><span>공유 버튼 <b>⬆︎</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.</span><button type="button">닫기</button></div>
 
@@ -640,7 +658,18 @@ window.addEventListener('online',()=>{if(SYNC.ref)setSync('live')});window.addEv
 let NOTES=null;
 function renderNotes(){const el=document.getElementById('notes');if(!el)return;
   if(!NOTES||!NOTES.items||!NOTES.items.length){el.hidden=true;return}
-  el.hidden=false;el.querySelector('.nlist').innerHTML=NOTES.items.map(n=>`<li><b>${esc(n.k||'')}</b><span>${esc(n.v||'')}</span>${n.m?`<em>${esc(n.m)}</em>`:''}</li>`).join('')}
+  el.hidden=false;el.querySelector('.nlist').innerHTML=NOTES.items.map(n=>`<li><b>${esc(n.k||'')}</b><span>${esc(n.v||'')}</span>${n.m?`<em>${esc(n.m)}</em>`:''}</li>`).join('');
+  const tx=document.getElementById('tix');const sets=Array.isArray(NOTES.tix)?NOTES.tix:[];
+  tx.innerHTML=sets.map((t,si)=>`<div class="tset"><h3>${esc(t.t||'입장권')}</h3>${t.s?`<p>${esc(t.s)}</p>`:''}<div class="tgrid">${(t.q||[]).map((q,qi)=>/^data:image\/(png|jpeg);base64,/.test(q.img||'')?`<button type="button" data-si="${si}" data-qi="${qi}"><img src="${q.img}" alt="${esc(q.n||'')}"><span>${esc(q.n||'')}</span></button>`:'').join('')}</div></div>`).join('');
+  tx.querySelectorAll('[data-si]').forEach(b=>b.addEventListener('click',()=>openQR(+b.dataset.si,+b.dataset.qi)))}
+let QRS=null;
+function openQR(si,qi){const t=NOTES.tix[si];QRS={t,qi};showQR();document.getElementById('qrview').hidden=false;document.getElementById('qrclose').focus()}
+function showQR(){const q=QRS.t.q[QRS.qi];document.getElementById('qrtitle').textContent=QRS.t.t||'입장권';document.getElementById('qrimg').src=q.img;document.getElementById('qrimg').alt=q.n||'';document.getElementById('qrnum').textContent=`${q.n||''} (${QRS.qi+1}/${QRS.t.q.length})`}
+document.getElementById('qrclose').addEventListener('click',()=>{document.getElementById('qrview').hidden=true});
+document.getElementById('qrprev').addEventListener('click',()=>{QRS.qi=(QRS.qi-1+QRS.t.q.length)%QRS.t.q.length;showQR()});
+document.getElementById('qrnext').addEventListener('click',()=>{QRS.qi=(QRS.qi+1)%QRS.t.q.length;showQR()});
+document.getElementById('qrview').addEventListener('click',e=>{if(e.target.id==='qrview')e.currentTarget.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('qrview').hidden=true});
 
 /* ---------- PWA ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
@@ -650,7 +679,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventLi
 /* ---------- live guide (Japan time) ---------- */
 const TRIP=['2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27'];
 const DEADLINES=[['2026-11-15','카지나 크리스마스 디너 메뉴 공지 확인'],['2026-12-04','오리온 호텔 무료 취소 마감'],['2026-12-14','예약 번호 앱에 추가 · Visit Japan Web 등록 (Claude 알림)'],['2026-12-16','원즈 렌터카 무료 취소 마지막 날'],['2026-12-20','세나가지마 호텔 무료 취소 마감 (전날까지)'],['2026-12-22','출발 전날: Visit Japan Web QR, 면허증 3종, 엔화, 충전 케이블']];
-const DAYTIPS={day1:['여권 · 한국 면허증 원본 · 국제운전면허증','렌터카 인수 때 차 외관과 연료 계기판 사진 찍기'],day2:['11:00 슈리성 정전 입장 (QR 4장, 신발주머니)','18:30 카지나 이브 디너 (예약 ID는 계획서)','라쿠스이는 목요일 휴무라 점심은 야부사치'],day3:['체크아웃 때 세나가지마 숙박세 정산','17:30 오리온 크리스마스 디너 (90분제)'],day4:['츄라우미 QR 4장 (WAUG 앱·PDF) 화면 준비','짐은 오늘 밤 미리, 객실 정산도 오늘 밤'],day5:['체크아웃 11:00','13:00 원즈 렌터카 반납 (공항 아닌 나카치 영업소)','15:25 TW282 출발']};
+const DAYTIPS={day1:['여권 · 한국 면허증 원본 · 국제운전면허증','렌터카 인수 때 차 외관과 연료 계기판 사진 찍기'],day2:['11:00 슈리성 정전 입장 — 아래 \'예약 번호\'에서 입장권 QR 4장 (신발주머니)','18:30 카지나 이브 디너 (예약 ID는 계획서)','라쿠스이는 목요일 휴무라 점심은 야부사치'],day3:['체크아웃 때 세나가지마 숙박세 정산','17:30 오리온 크리스마스 디너 (90분제)'],day4:['츄라우미 QR 4장 (WAUG 앱·PDF) 화면 준비','짐은 오늘 밤 미리, 객실 정산도 오늘 밤'],day5:['체크아웃 11:00','13:00 원즈 렌터카 반납 (공항 아닌 나카치 영업소)','15:25 TW282 출발']};
 let preview=null; // {d:index, m:minutes}
 function jstNow(){const t=new Date(Date.now()+9*3600e3);return{ymd:t.toISOString().slice(0,10),m:t.getUTCHours()*60+t.getUTCMinutes()}}
 function nowState(){if(preview)return{ymd:TRIP[preview.d],m:preview.m,pv:true};return jstNow()}
