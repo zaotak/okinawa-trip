@@ -308,6 +308,15 @@ img{max-width:100%}
 .qrnav{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-num)}
 .qrbox button{white-space:nowrap;font:inherit;font-size:15px;border:1px solid #ccc;background:#f4f4f4;color:#111;border-radius:99px;padding:8px 14px;cursor:pointer}
 .qrbox p{margin:0;font-size:13px;color:#555;text-align:center}
+.timeline .pk{grid-column:2;display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;align-items:start;margin-top:6px;padding:8px 10px;background:var(--paper);border-radius:8px;font-size:13px}
+.timeline .pk .pkb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--teal);color:var(--surface);font-weight:700;font-size:12px}
+.timeline .pk .pkt{color:var(--ink)}
+.timeline .pk .go{grid-column:2;margin-top:0}
+.timeline .pk details{grid-column:1/-1;color:var(--muted)}
+.timeline .pk summary{cursor:pointer;font-size:12.5px}
+.timeline .pk ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.timeline .pk ul a{color:var(--teal)}
+.timeline .pk ul li{display:list-item;padding:0;border:0;background:none;opacity:1;cursor:auto;grid-template-columns:none;line-height:1.5}
 </style>
 </head>
 <body>
@@ -512,7 +521,7 @@ const DAYS=[
    ['10:00','츄라우미 수족관','관광','호텔에서 도보 7분. 대수조 상부 관람은 11시까지라 입장하면 먼저','orion','沖縄美ら海水族館'],
    ['12:00','점심: 키시모토 식당 (차 10분)','식사','1905년 창업 소바 노포, 대기 20~40분 각오','kishimoto'],
    ['13:30','코우리섬 드라이브 (30분)','관광','코우리대교, 하트록, 섬 카페','kouri'],
-   ['15:30','나키진 성터 (코우리섬에서 약 20분)','관광','세계유산. 성벽 위 바다 전망, 입장료 성인 400엔, 8~18시','nakijin'],
+   ['15:30','나키진 성터 (코우리섬에서 약 20분)','관광','세계유산. 성벽 위 바다 전망, 입장료 성인 1,000엔(인상됨), 8~18시','nakijin'],
    ['16:45','호텔 복귀 (약 15분)','이동','','orion'],
    ['17:30','에메랄드 비치 일몰 산책','관광','호텔 앞','orion','エメラルドビーチ 本部'],
    ['19:00','저녁: 호텔 또는 모토부 읍내','식사','짐은 저녁에 미리 싸두기','orion']]},
@@ -728,6 +737,24 @@ function markTimeline(){
   const s=dayStatus(di,st.m);
   items.forEach(li=>{const i=+li.dataset.ri;if(i===s.cur){li.classList.add('now');li.querySelector('.st').textContent='지금'}else if(i===s.nxt){li.classList.add('next');li.querySelector('.st').textContent='다음'}else if(i<s.cur)li.classList.add('past')});
 }
+/* ---------- parking (recommended + backups) ---------- */
+const PK={
+ senaga:{r:['세나가지마 호텔 투숙객 주차장','琉球温泉 瀬長島ホテル','호텔 정문 쪽. 투숙객 요금은 체크인 때 확인'],a:[['우미카지 테라스 주차장','瀬長島ウミカジテラス 駐車場','섬 안 무료 주차장, 호텔에서 걸어서 3분'],['세나가지마 섬 입구 주차장','瀬長島 駐車場','우미카지 쪽이 차면 이용']]},
+ shuri:{r:['현영 슈리성 공원 주차장 (P2)','首里城公園駐車場','공원 바로 앞. 첫 1시간 400엔, 이후 30분 200엔, 최대 800엔, 3시간까지. 공개 직후라 붐비니 10:15 전 도착'],a:[['슈리 도노쿠라 예약제 주차장 (akippa)','沖縄県立芸術大学 首里当蔵キャンパス','현립예대 옆, 9~18시, 하루 700엔 정도. akippa 앱으로 미리 예약하면 자리 보장'],['슈리 야마가와초 코인 주차장','那覇市首里山川町1-49','류탄 연못 길가, 걸어서 5분. 4시간 800엔 정도, 자리 적음']]},
+ yabusachi:{r:['카페 야부사치 전용 주차장','カフェやぶさち 駐車場','약 50대, 무료. 내리막 진입로 천천히'],a:[['하마베노차야 주차장','浜辺の茶屋 駐車場','차로 5분, 다음 일정 장소'],['미바루 비치 주차장','新原ビーチ 駐車場','근처 해변 주차장, 요금은 현장 표지 확인']]},
+ hamabe:{r:['하마베노차야 전용 주차장','浜辺の茶屋 駐車場','약 30대, 무료'],a:[['야마노차야 라쿠스이 주차장','山の茶屋 楽水 駐車場','같은 계열 가게, 약 30대 무료. 걸어서 내려올 수 있음'],['미바루 비치 주차장','新原ビーチ 駐車場','차로 3분']]},
+ ashibinaa:{r:['아시비나 아웃렛 주차장','沖縄アウトレットモール あしびなー 駐車場','무료 대형 주차장. 입구 가까운 곳부터 참'],a:[['아웃렛 안쪽 주차 구역','あしびなー 第2駐車場','정문 쪽이 차면 안쪽으로'],['이아스 오키나와 도요사키 주차장','イーアス沖縄豊崎','차로 5분 쇼핑몰, 무료. 쇼핑 대안']]},
+ chatan:{r:['미하마 주차장 (무료 대형)','美浜駐車場 北谷','관람차 옆 무료 대형 주차장. 오전엔 여유'],a:[['데포 아일랜드 쪽 주차장','デポアイランド 駐車場','바다 쪽 상가 바로 앞. 일부 유료 구역은 표지 확인'],['차탄 공원·선셋 비치 주차장','北谷公園 駐車場','해변 산책할 때 편함']]},
+ manzamo:{r:['만좌모 전용 주차장','万座毛 駐車場','약 300대 무료라 다른 곳이 필요 없음. 방문자센터 1층에서 관람권 100엔'],a:[]},
+ orion:{r:['오리온 호텔 모토부 주차장','オリオンホテル モトブ リゾート&スパ','약 200대, 체류 1회 1,000엔'],a:[]},
+ churaumi:{r:['호텔에서 걸어가기','沖縄美ら海水族館','호텔에서 도보 7분이라 차를 두고 가는 게 가장 편함'],a:[['해양박 공원 P7 북문 주차장','海洋博公園 P7駐車場','차로 갈 때 수족관에서 가장 가까움, 무료'],['해양박 공원 중앙 주차장','海洋博公園 駐車場','P7이 차면 이용, 무료']]},
+ kishimoto:{r:['키시모토 식당 본점 주차장','きしもと食堂 駐車場','가게에서 조금 떨어져 있어 표지판을 따라가기'],a:[['키시모토 식당 야에다케점','きしもと食堂 八重岳店','줄이 너무 길면 이쪽으로. 주차 25대, 차로 10분'],['토구치 근처 코인 주차장','本部町 渡久地 駐車場','본점 주차장이 찼을 때']]},
+ kouri:{r:['코우리 후레아이 광장 주차장','古宇利ふれあい広場 駐車場','다리 건너 바로, 무료. 다리 사진 찍기 좋음'],a:[['하트록(티누 해변) 앞 사설 주차장','ティーヌ浜 駐車場','몇백 엔, 해변에 가까울수록 비쌈. 현금 준비'],['코우리 오션타워 주차장','古宇利オーシャンタワー','전망대 방문객용']]},
+ nakijin:{r:['나키진 성터 주차장','今帰仁城跡 駐車場','제1~4 주차장 약 320대 무료라 다른 곳이 필요 없음'],a:[]}
+};
+const ROWPK={'day1-3':'senaga','day2-2':'shuri','day2-4':'yabusachi','day2-5':'hamabe','day2-6':'ashibinaa','day3-2':'chatan','day3-4':'manzamo','day3-6':'orion','day4-1':'churaumi','day4-2':'kishimoto','day4-3':'kouri','day4-4':'nakijin','day5-2':'ashibinaa'};
+function pkHtml(dayId,ri){const p=PK[ROWPK[dayId+'-'+ri]];if(!p)return '';
+  return `<div class="pk"><span class="pkb">P</span><span class="pkt"><b>${esc(p.r[0])}</b> · ${esc(p.r[2])}</span><a class="go" href="${gmap(p.r[1])}" target="_blank" rel="noopener">주차장 길찾기 ↗</a>${p.a.length?`<details><summary>다른 주차장 ${p.a.length}곳</summary><ul>${p.a.map(x=>`<li><b>${esc(x[0])}</b> · ${esc(x[2])} <a href="${gmap(x[1])}" target="_blank" rel="noopener">길찾기 ↗</a></li>`).join('')}</ul></details>`:''}</div>`}
 /* ---------- panel ---------- */
 const panel=document.getElementById('panel'), tabs=document.getElementById('tabs'), note=document.getElementById('mapnote');
 const TABS=[{id:'all',label:'전체 일정',d:'5일'}].concat(DAYS.map((d,i)=>({id:d.id,label:'Day '+(i+1),d:d.d})));
@@ -743,7 +770,7 @@ function overview(){
 function dayView(d,i){
   let body='';
   {
-    body=`<ol class="timeline">${d.rows.map((r,ri)=>`<li data-stop="${r[4]}" data-ri="${ri}"><span class="t">${r[0]}<span class="st"></span></span><span class="w">${esc(r[1])}<span class="k">${KIND[r[2]]}</span></span>${r[3]?`<span class="n">${esc(r[3])}</span>`:''}<a class="go" href="${gmap(r[5]||GQ[r[4]])}" target="_blank" rel="noopener">길찾기 ↗</a><button class="ck" type="button" aria-label="다녀옴 표시" data-ck="t${i}-${ri}">✓</button></li>`).join('')}</ol>`;
+    body=`<ol class="timeline">${d.rows.map((r,ri)=>`<li data-stop="${r[4]}" data-ri="${ri}"><span class="t">${r[0]}<span class="st"></span></span><span class="w">${esc(r[1])}<span class="k">${KIND[r[2]]}</span></span>${r[3]?`<span class="n">${esc(r[3])}</span>`:''}<a class="go" href="${gmap(r[5]||GQ[r[4]])}" target="_blank" rel="noopener">길찾기 ↗</a><button class="ck" type="button" aria-label="다녀옴 표시" data-ck="t${i}-${ri}">✓</button>${pkHtml(d.id,ri)}</li>`).join('')}</ol>`;
     if(d.id==='day2')body+=`<div class="callout"><b>저녁 옵션.</b> 국제거리로 나가 크리스마스 분위기를 즐겨도 좋습니다. 세나가지마에서 20~25분이고, 유난기·우리즌 같은 오키나와 요리점이 모여 있습니다.</div>`;
     if(d.id==='day3')body+=`<div class="callout"><b>바꿔 넣을 수 있는 옵션.</b> 아메리칸 빌리지 대신 오키나와시 동남식물낙원 일루미네이션(17~22시)을 넣을 수 있지만, 저녁에 모토부까지 1시간 넘게 운전해야 해 체력이 남을 때만 권합니다.</div>`;
     if(d.id==='day5')body+=`<div class="callout"><b>반납 장소 주의.</b> 원즈 렌터카는 공항이 아니라 도미구스쿠시 나카치 영업소(9~20시)에 반납합니다. 인수할 때 셔틀 시간과 반납 위치를 직원에게 꼭 확인하세요.</div>`;
@@ -794,7 +821,7 @@ const BUD=[
   {k:'세나가지마 호텔 2박 · 확정',won:[718263,718263],n:'아고다 89,083엔, 원화 718,263원 결제, 조식 포함'},
   {k:'쇼핑·기념품',yen:[50000,100000],n:'아웃렛·국제거리 예비비',shop:true},
   {k:'렌터카 · 확정',won:[243600,243600],n:'원즈 렌터카 4일, 풀커버 보험(자기부담금 0엔) 포함'},
-  {k:'입장료',yen:[15000,15000],n:'츄라우미 성인 2,180엔×4, 슈리성, 나키진 성터 400엔×4 (스파는 하지 않음)'},
+  {k:'입장료',yen:[17000,17000],n:'츄라우미 2,180엔×4(구매 완료), 슈리성 1,000엔×4(구매 완료), 나키진 성터 1,000엔×4, 만좌모 100엔×4'},
   {k:'여행자보험 · 확정',won:[73710,73710],n:'카카오페이손해보험, 4인'},
   {k:'기타',won:[80000,120000],n:'eSIM, 국제운전면허증, 숙박세'},
   {k:'주유·고속도로·주차',yen:[12000,12000],n:'약 400km 주행, 허다 IC 왕복, 오리온 주차 1,000엔'}
@@ -998,7 +1025,7 @@ renderFood();
 
 /* ---------- checklist ---------- */
 const CHK=[
-  ['예약',['항공권: 트리니티항공 TW281 / TW282','세나가지마 호텔 2박 (아고다, 12/20 전 무료 취소)','오리온 호텔 모토부 2박 (카모아, 12/4 전 무료 취소)','렌터카: 원즈 렌터카 (카모아, 12/17 전 무료 취소)','세나가지마 호텔 다다미 이불 2채 준비 확인 완료','원즈 렌터카에 ETC 카드·배정 차량 문의','12/24 이브 디너: 카지나 18:30 예약 완료 (크리스마스 메뉴는 11월에 확인)','12/25 크리스마스 디너: 오리온 17:30 예약 완료 (4인 32,000엔 현장 결제)','나키진 성터 (12/26 오후, 예약 불필요, 입장료 400엔)','츄라우미 입장권 구매 완료 (WAUG, 성인 4장, 1/4까지 유효)','슈리성 정전 내부 관람 예약 완료 (12/24 11:00~11:29, Webket 성인 4장)']],
+  ['예약',['항공권: 트리니티항공 TW281 / TW282','세나가지마 호텔 2박 (아고다, 12/20 전 무료 취소)','오리온 호텔 모토부 2박 (카모아, 12/4 전 무료 취소)','렌터카: 원즈 렌터카 (카모아, 12/17 전 무료 취소)','세나가지마 호텔 다다미 이불 2채 준비 확인 완료','원즈 렌터카에 ETC 카드·배정 차량 문의','12/24 이브 디너: 카지나 18:30 예약 완료 (크리스마스 메뉴는 11월에 확인)','12/25 크리스마스 디너: 오리온 17:30 예약 완료 (4인 32,000엔 현장 결제)','나키진 성터 (12/26 오후, 예약 불필요, 입장료 1,000엔)','츄라우미 입장권 구매 완료 (WAUG, 성인 4장, 1/4까지 유효)','슈리성 정전 내부 관람 예약 완료 (12/24 11:00~11:29, Webket 성인 4장)']],
   ['출발 전 준비',['국제운전면허증 발급 완료','여권, 한국 운전면허증 원본','Visit Japan Web 입국·세관 QR 등록','여행자보험 가입 완료 (4인, 보장 기간 연장함)','데이터 넉넉한 eSIM 또는 포켓 와이파이','구글맵 오키나와 본섬 오프라인 지도 저장','휴대폰 거치대·충전 케이블 세트','엔화 현금 1인 1만~2만 엔','바람막이 · 얇은 니트 · 가벼운 패딩 조끼','걷기 편한 신발','11자형 플러그 어댑터 (일본 100V)']]
 ];
 
