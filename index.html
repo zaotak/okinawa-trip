@@ -321,6 +321,40 @@ img{max-width:100%}
 .timeline .pk ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .timeline .pk ul a{color:var(--teal)}
 .timeline .pk ul li{display:list-item;padding:0;border:0;background:none;opacity:1;cursor:auto;grid-template-columns:none;line-height:1.5}
+.sosgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.soscard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.soscard.must{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.soscard h3{font-family:var(--f-body);font-size:15px;font-weight:600;margin:0}
+.soscard.must h3{color:var(--accent)}
+.soscard ol,.soscard ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13.5px}
+.tels{display:grid;gap:6px}
+.tels a{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.tels a b{font-family:var(--f-num);font-weight:500;color:var(--accent)}
+.tels a span{font-size:13px;color:var(--muted)}
+.sosnote{margin:0;font-size:12.5px;color:var(--muted)}
+.phh{font-family:var(--f-body);font-size:15px;font-weight:600;margin:8px 0 0}
+.phh span{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:6px}
+.phgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.phgrid button{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:grid;gap:3px}
+.phgrid button b{font-size:14px}
+.phgrid button span{font-size:12px;color:var(--muted)}
+#phview{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px}
+#phview[hidden]{display:none}
+.phbox{box-sizing:border-box;min-width:0;max-width:100%;background:#fff;color:#111;border-radius:16px;padding:22px 18px;width:min(520px,100%);display:grid;gap:10px;text-align:center}
+.phja{font-size:clamp(24px,7vw,38px);line-height:1.4;font-weight:700;margin:0;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+.phyo{font-size:14px;color:#555;margin:0}
+.phko{font-size:15px;margin:0}
+.phbox button{font:inherit;justify-self:center;border:1px solid #ccc;background:#f4f4f4;color:#111;border-radius:99px;padding:8px 20px;cursor:pointer}
+.sosfab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:14px}
+.wx{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:13.5px}
+.wx b{font-family:var(--f-num);font-weight:500}
+.wx .wind{color:var(--warn);font-weight:600}
+.dly{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.dly button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 10px;cursor:pointer}
+.dly button[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.dlywarn{color:var(--accent);font-weight:600}
+.fcard .addr{font-size:12.5px;margin:0}
+.fcard .addr b{font-weight:600}
 </style>
 </head>
 <body>
@@ -422,13 +456,55 @@ img{max-width:100%}
   <div class="checks" id="clist"></div>
 </section>
 
+<section class="block" id="sos">
+  <div class="shead"><h2>비상·운전 도움말</h2><p>사고, 고장, 말이 안 통할 때 여기만 보면 됩니다. 전화번호는 누르면 바로 걸려요.</p></div>
+  <div class="sosgrid">
+    <div class="soscard must"><h3>사고가 나면 (접촉 사고도 똑같이)</h3><ol>
+      <li><b>안전 먼저.</b> 비상등을 켜고 가족은 가드레일 밖으로. 뒤차에 알리기.</li>
+      <li><b>110 경찰에 꼭 신고.</b> 경찰 사고 확인이 없으면 렌터카 보험이 적용되지 않을 수 있어요. 아래 '사고' 일본어 카드를 보여 주세요.</li>
+      <li>다친 사람이 있으면 <b>119</b>(구급).</li>
+      <li><b>원즈 렌터카 긴급 다이얼</b>에 바로 연락.</li>
+      <li>상대 차 번호판·면허증·보험 사진, 현장 사진을 찍어 두기.</li>
+      <li>현장에서 돈을 주고받거나 합의서에 서명하지 않기. 처리는 경찰과 렌터카 회사에 맡기기.</li>
+      <li>여행자보험(카카오페이손해보험)은 카카오톡에서 사고를 접수해요.</li></ol></div>
+    <div class="soscard"><h3>전화</h3><div class="tels">
+      <a href="tel:110"><b>110</b><span>경찰 (사고·도난)</span></a>
+      <a href="tel:119"><b>119</b><span>구급차·화재</span></a>
+      <a href="tel:09047787919"><b>090-4778-7919</b><span>원즈 렌터카 긴급 다이얼 (고장·사고·키 분실)</span></a>
+      <a href="tel:08018825279"><b>080-1882-5279</b><span>원즈 렌터카 공항 픽업 (첫날 짐 찾기 전)</span></a>
+      <a href="tel:+818085882806"><b>+81-80-8588-2806</b><span>주후쿠오카 총영사관 사건사고 (근무시간 외)</span></a>
+      <a href="tel:+81927710461"><b>+81-92-771-0461</b><span>주후쿠오카 총영사관 대표 (오키나와 관할)</span></a>
+      <a href="tel:+82232100404"><b>+82-2-3210-0404</b><span>영사콜센터 24시간 (서울)</span></a>
+    </div><p class="sosnote">원즈 렌터카는 카카오톡(hitosy)과 LINE(@580okidm)으로도 연락돼요. 고장·펑크·배터리 방전도 긴급 다이얼로.</p></div>
+    <div class="soscard"><h3>일본 도로에서 꼭 알 것</h3><ul>
+      <li><b>止まれ</b>(빨간 역삼각형) = 완전히 멈췄다가 출발. 일본 단속 1순위예요.</li>
+      <li><b>버스 전용차로</b>: 나하 시내 58번·330번 국도 등은 평일 출퇴근 시간(대략 7:30~9:00, 17:30~19:00) 버스만 다녀요. 바닥의 「バス専用」 글씨와 파란 표지판을 보면 옆 차로로.</li>
+      <li><b>노란 실선</b> = 차선 변경·추월 금지.</li>
+      <li>빨간불 우회전·좌회전 없음. 좌회전도 신호를 기다려요.</li>
+      <li>속도: 시내 40~50km/h, 고속도로 80km/h가 대부분.</li>
+      <li><b>음주운전</b>은 한 잔도 안 돼요. 차를 가져갔다면 운전대행(運転代行)을 불러요.</li>
+      <li><b>주차 위반 딱지</b>를 받으면 숨기지 말고 반납 때 렌터카 직원에게 보여 주세요. 경찰서·은행에서 납부해요.</li>
+      <li>사슴·고양이 같은 동물, 오토바이가 갑자기 끼어드는 북부 국도는 천천히.</li></ul></div>
+    <div class="soscard"><h3>주유 (반납 전 가득)</h3><ul>
+      <li><b>가는 곳</b>: 카네히데 SS 우에타점(かねひでSS上田店), 7~21시. 아시비나에서 영업소 가는 길, 영업소까지 차로 5분.</li>
+      <li>직원이 넣어 주는 곳(풀 서비스)이면 일본어 카드 <b>'가득 주유'</b>를 보여 주면 끝.</li>
+      <li>셀프면 화면에서 <b>レギュラー</b>(빨간 손잡이, 일반유) → <b>満タン</b>(가득) → 결제 → 정전기 패드 터치 → 주유.</li>
+      <li>영수증은 반납 때 보여 달라고 할 수 있으니 챙기기.</li></ul>
+      <a class="fgo" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=%E3%81%8B%E3%81%AD%E3%81%B2%E3%81%A7SS%E4%B8%8A%E7%94%B0%E5%BA%97%20%E8%B1%8A%E8%A6%8B%E5%9F%8E%E5%B8%82%E6%B8%A1%E6%A9%8B%E5%90%8D211-1" target="_blank" rel="noopener">주유소 길찾기 ↗</a></div>
+  </div>
+  <h3 class="phh">일본어 카드 <span>누르면 크게 보여요. 상대에게 화면을 보여 주세요.</span></h3>
+  <div class="phgrid" id="phgrid"></div>
+</section>
+<div id="phview" hidden role="dialog" aria-modal="true" aria-label="일본어 카드"><div class="phbox"><p class="phja" id="phja"></p><p class="phyo" id="phyo"></p><p class="phko" id="phko"></p><button type="button" id="phclose">닫기</button></div></div>
+<a href="#sos" class="sosfab" id="sosfab">비상</a>
+
 <section class="block" id="drive">
   <div class="shead"><h2>렌터카·운전</h2><p>운전은 본인만 합니다. 국제운전면허증, 한국 면허증 원본, 여권을 모두 챙겨야 차를 받을 수 있습니다.</p></div>
   <div class="tips" id="tips"></div>
 </section>
 
 <section class="block" id="notes" hidden>
-  <div class="shead"><h2>예약 번호</h2><p>가족 공유 저장소에만 있는 정보예요. 숫자를 길게 누르면 복사할 수 있어요.</p></div>
+  <div class="shead"><h2>예약 번호</h2><p>가족 공유 저장소에만 있는 정보예요. 숫자를 길게 누르면 복사할 수 있어요. 가족 링크만 있으면 누구나 이 칸과 입장권을 볼 수 있으니 가족 밖으로는 링크를 보내지 마세요.</p></div>
   <ul class="nlist"></ul>
   <div id="tix"></div>
 </section>
@@ -459,17 +535,17 @@ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 /* ---------- places & map ---------- */
 const P={
   airport:{n:'나하공항',lon:127.652,lat:26.196,side:'r'},
-  senaga:{n:'세나가지마 호텔',lon:127.643,lat:26.177,side:'l'},
+  senaga:{n:'세나가지마 호텔',lon:127.6498,lat:26.1759,side:'l'},
   shuri:{n:'슈리성',lon:127.719,lat:26.217,side:'r'},
   nanjo:{n:'남부 카페',lon:127.788,lat:26.145,side:'r'},
   ashibinaa:{n:'아시비나 아웃렛',lon:127.661,lat:26.155,side:'r'},
   chatan:{n:'아메리칸 빌리지',lon:127.754,lat:26.316,side:'l'},
   manzamo:{n:'만좌모',lon:127.851,lat:26.505,side:'l'},
   orion:{n:'오리온 호텔·츄라우미',lon:127.877,lat:26.698,side:'l'},
-  kishimoto:{n:'키시모토 식당 야에다케점',lon:127.930,lat:26.645,side:'r'},
+  kishimoto:{n:'키시모토 식당 야에다케점',lon:127.907,lat:26.657,side:'r'},
   kouri:{n:'코우리섬',lon:128.022,lat:26.705,side:'r'},
   nakijin:{n:'나키진 성터',lon:127.929,lat:26.691,side:'r'},
-  ones:{n:'원즈 렌터카',lon:127.674,lat:26.166,side:'r'}
+  ones:{n:'원즈 렌터카',lon:127.664,lat:26.175,side:'r'}
 };
 const GQ={airport:'那覇空港 国際線',senaga:'琉球温泉 瀬長島ホテル',shuri:'首里城公園',nanjo:'カフェやぶさち 南城',ashibinaa:'沖縄アウトレットモール あしびなー',ones:'沖縄県豊見城市名嘉地255-2',chatan:'美浜アメリカンビレッジ',manzamo:'万座毛',orion:'オリオンホテル モトブ リゾート&スパ',kishimoto:'きしもと食堂 八重岳店',kouri:'古宇利大橋',nakijin:'今帰仁城跡'};
 const gmap=q=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(q);
@@ -533,7 +609,7 @@ const DAYS=[
   rows:[['오전','조식, 짐 정리','휴식','체크아웃 11:00, 정산은 전날 밤에','orion'],
    ['10:00','체크아웃, 남쪽으로 출발 (약 1시간 50분)','이동','허다 IC → 도미구스쿠·나카치 IC','orion'],
    ['11:50','점심·마지막 쇼핑: 아시비나 아웃렛','쇼핑','렌터카 영업소에서 차로 5분','ashibinaa'],
-   ['12:45','근처 주유소에서 가득 주유','이동','Full to Full 조건','ones','ガソリンスタンド 豊見城 名嘉地'],
+   ['12:40','카네히데 SS 우에타점에서 가득 주유','이동','Full to Full 조건. 영업소까지 5분, 영수증 챙기기. 아래 비상 칸의 \'가득 주유\' 카드를 보여 주면 끝','ones','かねひでSS上田店 豊見城市渡橋名211-1'],
    ['13:00','원즈 렌터카 반납','이동','공항이 아니라 나카치 영업소, 반납 후 셔틀로 공항','ones'],
    ['13:25','나하공항 국제선 수속','이동','남은 기념품은 공항에서','airport'],
    ['15:25','TW282 출발','이동','인천 17:55 도착','airport']]}
@@ -594,14 +670,14 @@ function isOn(id){return id in done?!!done[id]:!!DEF[id]}
 /* ================= APP: location, shared checks, PWA ================= */
 const FA={ // approximate restaurant coordinates (area level)
  '오야지노 마구로':[26.1756,127.6445],'타코라이스 카페 키지무나':[26.1756,127.6445],'MK CAFE':[26.1756,127.6445],'yukuRu 젤라토':[26.1756,127.6445],
- '이토만 어민 식당':[26.1236,127.6658],'겐민 스테이크':[26.1300,127.6700],'카페 야부사치':[26.1430,127.7720],'모즈쿠소바 쿤나토우':[26.1335,127.7690],
+ '이토만 어민 식당':[26.1403,127.6588],'겐민 스테이크':[26.1504,127.6738],'카페 야부사치':[26.1430,127.7720],'모즈쿠소바 쿤나토우':[26.1335,127.7690],
  '식당 카리카':[26.1420,127.7760],'슈리 호리카와':[26.2185,127.7230],'슈리 이로하테이':[26.2165,127.7170],'하마베노차야':[26.1435,127.7730],
  'CAVE CAFE':[26.1400,127.7520],'이나미네 히야시모노':[26.1250,127.6660],'오션 다이닝 카지나 (이브 디너)':[26.1770,127.6430],
  'Transit Cafe':[26.3160,127.7545],"GORDIE'S":[26.3110,127.7570],"Chatan Burger Base Atabii's":[26.3175,127.7535],"HAN'S 미하마점":[26.3155,127.7580],
  '타코라이스 카페 키지무나 데포 아일랜드점':[26.3170,127.7540],'소바 전문점 하마야':[26.3300,127.7560],'ZHYVAGO COFFEE WORKS':[26.3172,127.7532],'Seaside Cafe 하논':[26.3165,127.7538],
- 'The Orion Brasserie & Table (크리스마스 디너)':[26.6980,127.8775],'키시모토 식당':[26.6560,127.8810],'키시모토 식당 야에다케점':[26.6450,127.9300],'야에젠':[26.6600,127.8900],
- 'YOSHIKA':[26.7000,128.0180],'코우리섬 잭매니':[26.7030,128.0230],'카페 후쿠루비':[26.7120,128.0260],'cafe CAHAYA BULAN':[26.7040,127.8790],'아라가키 젠자이야':[26.6570,127.8820],
- 'The Orion Brasserie & Table':[26.6980,127.8775],'아지 라쿠다':[26.6620,127.8920],'이자카야 우미(海)':[26.6625,127.8925],
+ 'The Orion Brasserie & Table (크리스마스 디너)':[26.6980,127.8775],'키시모토 식당':[26.6601,127.8959],'키시모토 식당 야에다케점':[26.6571,127.9072],'야에젠':[26.6600,127.8900],
+ 'YOSHIKA':[26.7000,128.0180],'코우리섬 잭매니':[26.7030,128.0230],'카페 후쿠루비':[26.7120,128.0260],'cafe CAHAYA BULAN':[26.7040,127.8790],'아라가키 젠자이야':[26.6607,127.8959],
+ 'The Orion Brasserie & Table':[26.6980,127.8775],'아지 라쿠다':[26.6542,127.8830],'이자카야 우미(海)':[26.6559,127.8841],
  '아시비나 아웃렛 푸드코트':[26.1550,127.6610],'얏파리 스테이크 아시비나점':[26.1550,127.6610],'카이요 식당(海洋食堂)':[26.1660,127.6740]
 };
 function km(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -698,7 +774,7 @@ function jstNow(){const t=new Date(Date.now()+9*3600e3);return{ymd:t.toISOString
 function nowState(){if(preview)return{ymd:TRIP[preview.d],m:preview.m,pv:true};return jstNow()}
 function liveDay(){return TRIP.indexOf(nowState().ymd)}
 function rowMin(r){if(/^\d{1,2}:\d{2}$/.test(r[0])){const[a,b]=r[0].split(':').map(Number);return a*60+b}return 7*60}
-function dayStatus(di,m){const rows=DAYS[di].rows,ms=rows.map(rowMin);let cur=-1;ms.forEach((v,i)=>{if(v<=m)cur=i});const nxt=ms.findIndex(v=>v>m);return{rows,ms,cur,nxt}}
+function dayStatus(di,m){const rows=DAYS[di].rows,dl=(typeof getDelay==='function')?getDelay(di):0,ms=rows.map((r,i)=>rowMin(r)+(isFixed(di,i)?0:dl));let cur=-1;ms.forEach((v,i)=>{if(v<=m)cur=i});const nxt=ms.findIndex(v=>v>m);return{rows,ms,cur,nxt}}
 function daysBetween(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
 function link(r){return gmap(r[5]||GQ[r[4]])}
 function mins(n){return n<60?`${n}분 후`:`${Math.floor(n/60)}시간 ${n%60?n%60+'분 ':''}후`}
@@ -709,7 +785,7 @@ function renderGuide(){
   let html='';
   if(di<0&&st.ymd<TRIP[0]){
     const dd=daysBetween(st.ymd,TRIP[0]);const up=DEADLINES.filter(x=>x[0]>=st.ymd).slice(0,4);
-    html=`<div class="gtop"><div class="gtitle">출발까지 <span class="dd">D-${dd}</span></div>${clock}</div><div class="grow"><div class="gbox"><span class="lab">다가오는 할 일</span>${up.length?`<ul>${up.map(x=>`<li><span class="num" style="font-family:var(--f-num)">${x[0].slice(5).replace('-','/')}</span> ${x[1]}</li>`).join('')}</ul>`:'<span class="sub2">남은 할 일이 없습니다.</span>'}</div>${locBox(-1,null)}<div class="gbox"><span class="lab">여행 중에는</span><span class="sub2">12/23부터 이 자리에 '지금 할 일'과 '다음 일정'이 일본 시간에 맞춰 나오고, 오늘 날짜 탭이 자동으로 열립니다. 아래 미리보기로 확인해 보세요.</span></div></div>`;
+    html=`<div class="gtop"><div class="gtitle">출발까지 <span class="dd">D-${dd}</span></div>${clock}</div><div class="grow"><div class="gbox"><span class="lab">다가오는 할 일</span>${up.length?`<ul>${up.map(x=>`<li><span class="num" style="font-family:var(--f-num)">${x[0].slice(5).replace('-','/')}</span> ${x[1]}</li>`).join('')}</ul>`:'<span class="sub2">남은 할 일이 없습니다.</span>'}</div>${locBox(-1,null)}${wxStrip()}<div class="gbox"><span class="lab">여행 중에는</span><span class="sub2">12/23부터 이 자리에 '지금 할 일'과 '다음 일정'이 일본 시간에 맞춰 나오고, 오늘 날짜 탭이 자동으로 열립니다. 아래 미리보기로 확인해 보세요.</span></div></div>`;
   }else if(di<0){
     html=`<div class="gtop"><div class="gtitle">여행이 끝났어요</div>${clock}</div><span class="sub2" style="color:var(--muted)">즐거운 여행이었기를 바랍니다.</span>`;
   }else{
@@ -723,10 +799,11 @@ function renderGuide(){
       boxes=`<div class="gbox"><span class="lab">지금</span>${cur?`<span class="val"><span class="num">${cur[0]}</span>${esc(cur[1])}</span><span class="sub2">${esc(cur[3]||'')}</span>`:`<span class="val">아직 첫 일정 전이에요</span><span class="sub2">${d.id==='day1'?'인천 11:50 출발 → 나하 14:25 도착':'조식과 온천으로 여유롭게'}</span>`}</div>`;
       if(nx){const left=s.ms[s.nxt]-st.m;boxes+=`<div class="gbox nx"><span class="lab">다음 일정 · ${mins(left)}</span><span class="val"><span class="num">${nx[0]}</span>${esc(nx[1])}</span><span class="sub2">${esc(nx[3]||'')}</span></div>`}
     }
-    const target=nx||cur;boxes+=locBox(di,done?null:target);
-    html=`<div class="gtop"><div class="gtitle">Day ${di+1} · ${d.d} ${d.w}요일 — ${esc(d.title)}</div>${clock}</div><div class="grow">${boxes}</div><div class="gact">${target&&!done?`<a class="btn pri" href="${link(target)}" target="_blank" rel="noopener">${nx?'다음 장소':'지금 장소'} 구글맵 길찾기 ↗</a>`:''}${uberHome(di+1)?`<a class="btn" href="${uberHome(di+1)}" target="_blank" rel="noopener">숙소로 택시 (Uber) ↗</a>`:''}<button class="btn" type="button" id="gtoday">오늘 일정 전체 보기</button><span class="sub2" style="font-size:13px;color:var(--muted)">일몰 17:45 무렵${d.stay?' · 오늘 숙소 '+d.stay:''}</span></div>${tips.length?`<ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
+    const target=nx||cur;if(d.id==='day5'&&!done)boxes=day5Html(st.m)+boxes;boxes+=wxHtml(di);boxes+=locBox(di,done?null:target);
+    html=`<div class="gtop"><div class="gtitle">Day ${di+1} · ${d.d} ${d.w}요일 — ${esc(d.title)}</div>${clock}</div><div class="grow">${boxes}</div><div class="gact">${target&&!done?`<a class="btn pri" href="${link(target)}" target="_blank" rel="noopener">${nx?'다음 장소':'지금 장소'} 구글맵 길찾기 ↗</a>`:''}${uberHome(di+1)?`<a class="btn" href="${uberHome(di+1)}" target="_blank" rel="noopener">숙소로 택시 (Uber) ↗</a>`:''}<button class="btn" type="button" id="gtoday">오늘 일정 전체 보기</button><span class="sub2" style="font-size:13px;color:var(--muted)">일몰 17:45 무렵${d.stay?' · 오늘 숙소 '+d.stay:''}</span></div>${done?'':delayHtml(di,st.m)}${tips.length?`<ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
   }
   g.innerHTML=html+previewBar();bindLoc();
+  g.querySelectorAll('[data-dly]').forEach(b=>b.addEventListener('click',()=>{setDelay(di,+b.dataset.dly);renderGuide()}));
   const gt=document.getElementById('gtoday');if(gt)gt.addEventListener('click',()=>{show(DAYS[di].id,true);document.getElementById('tabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
   document.getElementById('pvgo').addEventListener('click',()=>{const v=document.getElementById('pvt').value||'12:30';const[a,b]=v.split(':').map(Number);preview={d:+document.getElementById('pvd').value,m:a*60+b};renderGuide();show(DAYS[preview.d].id,true)});
   const off=document.getElementById('pvoff');if(off)off.addEventListener('click',()=>{preview=null;renderGuide();const ld=liveDay();show(ld>=0?DAYS[ld].id:'all',true)});
@@ -759,6 +836,44 @@ const PK={
 const ROWPK={'day1-3':'senaga','day2-2':'shuri','day2-4':'yabusachi','day2-5':'hamabe','day2-6':'ashibinaa','day3-2':'chatan','day3-4':'manzamo','day3-6':'orion','day4-1':'churaumi','day4-2':'kishimoto','day4-3':'kouri','day4-4':'nakijin','day5-2':'ashibinaa'};
 function pkHtml(dayId,ri){const p=PK[ROWPK[dayId+'-'+ri]];if(!p)return '';
   return `<div class="pk"><span class="pkb">P</span><span class="pkt"><b>${esc(p.r[0])}</b> · ${esc(p.r[2])}</span><a class="go" href="${gmap(p.r[1])}" target="_blank" rel="noopener">주차장 길찾기 ↗</a>${p.a.length?`<details><summary>다른 주차장 ${p.a.length}곳</summary><ul>${p.a.map(x=>`<li><b>${esc(x[0])}</b> · ${esc(x[2])} <a href="${gmap(x[1])}" target="_blank" rel="noopener">길찾기 ↗</a></li>`).join('')}</ul></details>`:''}</div>`}
+/* ---------- weather (Open-Meteo, no key) ---------- */
+const WXAREA=[[26.177,127.643,'세나가지마·나하'],[26.177,127.643,'세나가지마·나하'],[26.698,127.877,'모토부'],[26.698,127.877,'모토부'],[26.177,127.643,'나하']];
+let WX=null;try{WX=JSON.parse(store.get('okn-wx')||'null')}catch(e){}
+function wxName(c){if(c===0)return '맑음';if(c<=2)return '구름 조금';if(c===3)return '흐림';if(c<=48)return '안개';if(c<=67)return '비';if(c<=77)return '눈';if(c<=82)return '소나기';return '뇌우'}
+async function loadWx(){
+  const today=jstNow().ymd;const ahead=daysBetween(today,TRIP[0]);if(ahead>15||today>TRIP[4])return;
+  if(WX&&Date.now()-WX.t<3*3600e3)return;
+  try{const out={};for(const [lat,lon,nm] of [[26.177,127.643,'s'],[26.698,127.877,'m']]){
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,windspeed_10m_max&timezone=Asia%2FTokyo&start_date=${TRIP[0]}&end_date=${TRIP[4]}`);
+    if(!r.ok)return;const j=await r.json();out[nm]=j.daily}
+    WX={t:Date.now(),d:out};store.set('okn-wx',JSON.stringify(WX));renderGuide()}catch(e){}
+}
+function wxFor(di){if(!WX||!WX.d)return null;const k=(di===2||di===3)?'m':'s';const d=WX.d[k];if(!d||!d.time)return null;const i=d.time.indexOf(TRIP[di]);if(i<0)return null;
+  return{code:d.weathercode[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),rain:d.precipitation_probability_max[i],wind:Math.round(d.windspeed_10m_max[i]/3.6)}}
+function wxHtml(di){const w=wxFor(di);if(!w)return '';const strong=w.wind>=9;
+  const tip=strong?(di===3?'바람이 강해요. 코우리섬 해변은 짧게, 하트록은 차에서 내려 잠깐만.':di===2?'바람이 강해요. 만좌모 절벽 산책은 짧게, 모자·우산 날림 주의.':'바람이 강해요. 해안가 일정은 짧게 잡으세요.'):(w.rain>=60?'비 소식이 있어요. 실내 일정(아웃렛·수족관)을 앞당겨도 좋아요.':'');
+  return `<div class="gbox"><span class="lab">날씨 · ${WXAREA[di][2]}</span><div class="wx"><span>${wxName(w.code)}</span><span><b>${w.lo}~${w.hi}°C</b></span><span>강수 ${w.rain}%</span><span class="${strong?'wind':''}">바람 최대 ${w.wind}m/s</span></div>${tip?`<span class="sub2">${tip}</span>`:''}</div>`}
+function wxStrip(){if(!WX||!WX.d)return '';return `<div class="gbox"><span class="lab">여행 기간 예보</span><ul>${TRIP.map((t,i)=>{const w=wxFor(i);return w?`<li><span class="num" style="font-family:var(--f-num)">${t.slice(5).replace('-','/')}</span> ${wxName(w.code)} ${w.lo}~${w.hi}°C · 바람 ${w.wind}m/s${w.wind>=9?' (강함)':''}</li>`:''}).join('')}</ul></div>`}
+
+/* ---------- delay mode ---------- */
+const FIXED={day1:[0,1],day2:[2,8],day3:[8],day5:[4,5,6]};
+function isFixed(di,i){return (FIXED[DAYS[di].id]||[]).includes(i)}
+function getDelay(di){try{return +(JSON.parse(store.get('okn-delay')||'{}')[TRIP[di]]||0)}catch(e){return 0}}
+function setDelay(di,v){let o={};try{o=JSON.parse(store.get('okn-delay')||'{}')}catch(e){}o[TRIP[di]]=v;store.set('okn-delay',JSON.stringify(o))}
+function delayHtml(di,m){const dl=getDelay(di);const s=dayStatus(di,m);
+  let warn='';if(dl>0){const f=s.ms.findIndex((v,i)=>isFixed(di,i)&&v>m);if(f>=0){let p=-1;for(let i=f-1;i>=0;i--){if(!isFixed(di,i)&&s.ms[i]>m-60){p=i;break}}
+    const slack=p>=0?s.ms[f]-s.ms[p]:s.ms[f]-m;const fr=s.rows[f];
+    warn=slack<20?`<span class="dlywarn">다음 예약 '${esc(fr[1])}'(${fr[0]})까지 여유가 ${Math.max(0,slack)}분뿐이에요. 앞 일정 하나를 건너뛰세요.</span>`:`<span>다음 예약 '${esc(fr[1])}'(${fr[0]})까지 여유 약 ${slack}분</span>`}}
+  return `<div class="dly"><span>일정이 밀렸나요?</span>${[0,15,30,60].map(v=>`<button type="button" data-dly="${v}" aria-pressed="${dl===v}">${v?'+'+v+'분':'제시간'}</button>`).join('')}${warn}</div>`}
+
+/* ---------- Day 5 return countdown ---------- */
+function day5Html(m){const ret=13*60,dep=15*60+25;let est='';
+  if(LOC&&LOC.pos){const o=P.ones;const d=km([o.lat,o.lon],LOC.pos);const drive=Math.round(d*1.3/35*60)+10;const arr=m+drive;
+    est=`<span class="sub2">지금 출발하면 주유 포함 약 ${hm(arr)} 반납 예상${arr>ret-10?' — <b style="color:var(--accent)">늦을 수 있어요, 바로 출발하세요</b>':''}</span>`}
+  else est='<span class="sub2">위치를 켜면 지금 출발 시 반납 예상 시각을 계산해요.</span>';
+  const lr=ret-m,ld=dep-m;
+  return `<div class="gbox nx"><span class="lab">귀국 역산</span><span class="val">${lr>0?`렌터카 반납까지 <span class="num">${Math.floor(lr/60)}시간 ${lr%60}분</span>`:'렌터카 반납 시각 지남'}</span><span class="sub2">13:00 나카치 영업소 반납 → 셔틀 → 15:25 출발 (${ld>0?Math.floor(ld/60)+'시간 '+ld%60+'분 남음':'출발 시각 지남'})</span>${est}</div>`}
+
 /* ---------- panel ---------- */
 const panel=document.getElementById('panel'), tabs=document.getElementById('tabs'), note=document.getElementById('mapnote');
 const TABS=[{id:'all',label:'전체 일정',d:'5일'}].concat(DAYS.map((d,i)=>({id:d.id,label:'Day '+(i+1),d:d.d})));
@@ -816,6 +931,7 @@ window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);show(DA
 
 renderGuide();
 setInterval(renderGuide,60000);
+setTimeout(loadWx,1500);
 
 /* ---------- budget ---------- */
 const BUD=[
@@ -914,6 +1030,7 @@ sfile.addEventListener('change',async()=>{const f=sfile.files&&sfile.files[0];if
   openForm(null);let data;
   try{data=await shrink(f)}catch(e){aiSt('사진을 열지 못했어요. 직접 입력해 주세요.',true);return}
   const thumb=`<img src="${data}" alt="찍은 영수증">`;
+  if(document.getElementById('sphoto').dataset.off){aiSt(thumb+'<span>AI 판독이 잠시 꺼져 있어요. 사진을 보며 직접 입력해 주세요.</span>',true);return}
   if(!navigator.onLine){aiSt(thumb+'<span>인터넷이 연결되지 않아 AI가 읽을 수 없어요. 직접 입력해 주세요.</span>',true);return}
   aiSt(thumb+'<span>AI가 영수증을 읽는 중… (5~15초)</span>');
   const btns=sf.querySelectorAll('button');btns.forEach(b=>b.disabled=true);
@@ -929,7 +1046,7 @@ sfile.addEventListener('change',async()=>{const f=sfile.files&&sfile.files[0];if
     if(r.items)sf.memo.value=r.items;
     sf._ai=true;sf.classList.toggle('isfx',sf.cat.value==='환전');
     aiSt(thumb+'<span>AI가 채웠어요. 금액과 날짜가 맞는지 확인하고 저장해 주세요.</span>');
-  }catch(e){console.warn(e);aiSt(thumb+`<span>${esc(aiErr(e))} 직접 입력해 주세요.</span>`,true)}
+  }catch(e){console.warn(e);const msg=aiErr(e);if(/App Check|AI Logic|사용량/.test(msg)){store.set('okn-ai-off',String(Date.now()));aiOff()}aiSt(thumb+`<span>${esc(msg)} 직접 입력해 주세요.</span>`,true)}
   finally{btns.forEach(b=>b.disabled=false)}});
 async function shrink(file){
   const url=URL.createObjectURL(file);
@@ -967,6 +1084,32 @@ items: 주요 품목을 한국어로 짧게, 40자 이내 (예: "소바 대 2, �
       AIQ.tried=i;return JSON.parse(res.response.text())}
     catch(e){last=e;if(!/not found|404|not supported|NOT_FOUND/i.test(String(e&&e.message)))throw e}}
   throw last}
+/* ---------- phrase cards & SOS ---------- */
+const PH=[
+ ['사고','事故がありました。警察を呼んでください。','지코가 아리마시타. 케-사츠오 욘데 쿠다사이.','사고가 났습니다. 경찰을 불러 주세요.'],
+ ['다친 사람','けが人はいません。','케가닌와 이마셍.','다친 사람은 없습니다.'],
+ ['구급차','救急車を呼んでください。','큐-큐-샤오 욘데 쿠다사이.','구급차를 불러 주세요.'],
+ ['렌터카 고장','レンタカーが故障しました。','렌타카-가 코쇼-시마시타.','렌터카가 고장 났습니다.'],
+ ['가득 주유','レギュラー満タンでお願いします。カードで払います。','레규라- 만탄데 오네가이시마스. 카-도데 하라이마스.','일반유 가득 넣어 주세요. 카드로 낼게요.'],
+ ['주차해도 되나요','ここに駐車してもいいですか?','코코니 츄-샤시테모 이-데스카?','여기 주차해도 되나요?'],
+ ['주차 정산','駐車料金はどこで払いますか?','츄-샤 료-킨와 도코데 하라이마스카?','주차 요금은 어디서 내나요?'],
+ ['택시 불러 주세요','タクシーを呼んでください。4人です。','타쿠시-오 욘데 쿠다사이. 요닌데스.','택시를 불러 주세요. 4명입니다.'],
+ ['운전대행','運転代行を呼んでください。','운텐 다이코-오 욘데 쿠다사이.','대리운전을 불러 주세요.'],
+ ['4명 자리','4人です。待ちます。','요닌데스. 마치마스.','4명입니다. 기다릴게요.'],
+ ['반납하러 왔어요','レンタカーの返却に来ました。予約番号はこれです。','렌타카-노 헨캬쿠니 키마시타. 요야쿠 반고-와 코레데스.','렌터카 반납하러 왔어요. 예약 번호는 이거예요.'],
+ ['길을 잃었어요','この住所に行きたいです。','코노 쥬-쇼니 이키타이데스.','이 주소로 가고 싶어요.']
+];
+(function(){const g=document.getElementById('phgrid');if(!g)return;
+  g.innerHTML=PH.map((p,i)=>`<button type="button" data-ph="${i}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></button>`).join('');
+  const v=document.getElementById('phview');
+  g.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{const p=PH[+b.dataset.ph];document.getElementById('phja').textContent=p[1];document.getElementById('phyo').textContent=p[2];document.getElementById('phko').textContent=p[3];v.hidden=false;document.getElementById('phclose').focus()}));
+  document.getElementById('phclose').addEventListener('click',()=>{v.hidden=true});
+  v.addEventListener('click',e=>{if(e.target===v)v.hidden=true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')v.hidden=true});
+})();
+
+function aiOff(){const t=+(store.get('okn-ai-off')||0);const b=document.getElementById('sphoto');if(b&&Date.now()-t<6*3600e3){b.textContent='영수증 찍기 (지금은 수동 입력)';b.dataset.off='1'}}
+aiOff();
 SYNC.spendReady=true;renderSpend();
 
 /* ---------- food ---------- */
@@ -977,7 +1120,7 @@ const FOOD=[
   {day:1,t:'식사',n:'MK CAFE',u:M1,a:'우미카지 테라스 · 도보',w:'현미가루 빵에 고등어를 넣은 버거. 가볍게 먹고 싶을 때',b:'고야찬푸르 고등어 버거 1,100엔, 세트 1,600엔',h:'11~21시, 무휴'},
   {day:1,t:'카페·디저트',n:'yukuRu 젤라토',u:M1,a:'우미카지 테라스 · 도보',w:'이탈리아 젤라토 학교 출신 주인이 오키나와 재료로 매일 만듦',b:'자색고구마+밀크, 망고 밀크 · 싱글 648엔',h:'11~21시'},
   {day:1,t:'식사',n:'이토만 어민 식당',u:RT,a:'이토만 · 차 15분',w:'이토만 어항의 생선 요리 맛집. 제대로 된 해산물 저녁을 원할 때',b:'오늘의 생선(이마이유) 버터구이, 산초 간장 회',h:'11:30~22시, 화요일 휴무, 줄·명단 기입제 · 타베로그 식당 백명점 2026'},
-  {day:1,t:'식사',n:'겐민 스테이크',u:RT,a:'이토만 · 차 15분',w:'현지인이 가는 가성비 스테이크. 수프·밥·샐러드·음료 무제한',b:'아구 돼지 스테이크, 소고기 국',h:'디너 17~20시'},
+  {day:1,t:'식사',n:'겐민 스테이크',u:RT,a:'이토만 · 차 15분',w:'현지인이 가는 가성비 스테이크. 수프·밥·샐러드·음료 무제한',b:'아구 돼지 스테이크, 소고기 국',h:'점심 11~16시, 디너 17~20시, 월·화 휴무, 카드 불가, 주차장 좁음'},
   {day:2,t:'식사',s:'plan',n:'카페 야부사치',u:MS,a:'난조 하쿠나',w:'하쿠나 비치가 내려다보이는 남유럽풍 카페. 런치에 샐러드·수프·음료 리필',b:'오키나와산 플레이트 2,200엔~, 파스타·오므라이스 런치 1,870엔, 과일 파페 1,760엔(14:30~)',h:'11~17시(런치 11~15시)'},
   {day:2,t:'식사',n:'모즈쿠소바 쿤나토우',u:'https://rurubu.jp/andmore/spot/80043068',a:'난조 다마구스쿠',w:'유기농 모즈쿠(해초)를 반죽한 자가제 면. 바다를 보며 저렴하게',b:'모즈쿠 소바(삼겹살·소키), 갓 튀긴 텐푸라',h:'11~16시(LO 15:30), 부정기 휴무'},
   {day:2,t:'식사',n:'식당 카리카',u:'https://www.mapple.net/region/a0705010200_g03000000/spot/',a:'난조 니바루 비치',w:'천연 해변 바로 앞, 네팔 셰프의 본격 커리. 이국적인 분위기',b:'카리카 스페셜 1,500엔, 시금치 치킨 커리',h:'10~20:30, 휴무일 확인 필요'},
@@ -1005,14 +1148,14 @@ const FOOD=[
   {day:4,t:'카페·디저트',n:'cafe CAHAYA BULAN',u:MM,a:'비세 · 호텔 근처',w:'후쿠기 가로수길 끝 바다 앞 하와이안 카페. 이에섬이 한눈에',b:'아사이 볼 1,430엔, 팬케이크, 포키 덮밥',h:'10~17:30, 휴무일 확인 필요'},
   {day:4,t:'카페·디저트',n:'아라가키 젠자이야',u:MM,a:'모토부 도구치',w:'50년 넘은 팥빙수 전문점. 키시모토 식당과 같은 동네',b:'젠자이(메뉴는 이것 하나) 300엔',h:'12~18시(매진 시 종료)'},
   {day:4,t:'식사',n:'The Orion Brasserie & Table',u:'https://www.okinawaresort-orion.com/restaurant/brasserie/',a:'오리온 호텔',w:'이날도 연말 특별 뷔페 기간. 전날과 메뉴가 비슷할 수 있음',b:'성인 8,000엔, 오리온 생맥주 무제한',h:'17~21시, TableCheck 예약'},
-  {day:4,t:'식사',n:'아지 라쿠다',u:HM,a:'모토부 오하마 · 차 10분',w:'아구 돼지 샤브샤브와 뚝배기 밥. 뷔페가 물릴 때',b:'아구 샤브샤브, 스키샤브',h:'예약 권장'},
+  {day:4,t:'식사',n:'아지 라쿠다',u:HM,a:'모토부 오하마 · 차 10분',w:'아구 돼지 샤브샤브와 뚝배기 밥. 뷔페가 물릴 때',b:'아구 샤브샤브·가이세키 코스 (저녁 1인 약 1만 엔)',h:'화·수·일 휴무 (12/26 토 영업), 점심은 전날 17시까지 예약'},
   {day:4,t:'식사',n:'이자카야 우미(海)',u:HM,a:'모토부 오하마 · 차 10분',w:'현지인이 가는 아늑한 이자카야. 오키나와 안주를 나눠 먹기 좋음',b:'바다 샐러드, 오징어다리 튀김, 소키 조림',h:'17시~'},
   {day:5,t:'식사',s:'plan',n:'아시비나 아웃렛 푸드코트',u:'https://www.walkerplus.com/spot/ar1047s12213/e_list.html',a:'도미구스쿠',w:'마지막 쇼핑과 점심을 한 곳에서. 각자 원하는 메뉴',b:'가게마다 다름',h:'10~20시'},
   {day:5,t:'식사',n:'얏파리 스테이크 아시비나점',u:RT,a:'아시비나 아웃렛',w:'오키나와 서민 스테이크 체인. 밥·샐러드·수프 리필, 회전 빠름',b:'얏파리 스테이크(용암 구이)',h:'11~20시'},
   {day:5,t:'식사',n:'카이요 식당(海洋食堂)',u:'https://4travel.jp/dm_shisetsu/10599071',a:'나카치 · 렌터카 영업소 근처',w:'두부 가게가 하는 오래된 동네 식당. 오키나와 가정식을 마지막으로',b:'두부 냔부사 700엔대, 두부 찬푸르 670엔, 소키 정식 900엔',h:'타베로그 기준 일요일 휴무 → 12/27(일) 이용 어려움'}
 ];
 
-const FQ={'오야지노 마구로':'親父のまぐろ 瀬長島ウミカジテラス','타코라이스 카페 키지무나':'タコライスcafe きじむなぁ 瀬長島ウミカジテラス店','MK CAFE':'MK CAFE 瀬長島ウミカジテラス','yukuRu 젤라토':'yukuRu Gelato 瀬長島','이토만 어민 식당':'糸満漁民食堂','겐민 스테이크':'県民ステーキ 糸満','카페 야부사치':'カフェやぶさち 南城','모즈쿠소바 쿤나토우':'もずくそばの店 くんなとぅ','식당 카리카':'食堂かりか 南城','슈리 호리카와':'首里ほりかわ','슈리 이로하테이':'うちなー料理 首里いろは庭','하마베노차야':'浜辺の茶屋 南城','CAVE CAFE':'CAVE CAFE ガンガラーの谷','이나미네 히야시모노':'いなみね冷し物専門店','오션 다이닝 카지나 (이브 디너)':'琉球温泉 瀬長島ホテル','Transit Cafe':'TRANSIT CAFE 北谷',"GORDIE'S":"GORDIE'S 北谷","Chatan Burger Base Atabii's":"Chatan Burger Base Atabii's","HAN'S 미하마점":"HAN'S 美浜店",'타코라이스 카페 키지무나 데포 아일랜드점':'タコライスcafe きじむなぁ デポアイランド店','소바 전문점 하마야':'そば専門店 浜屋 北谷','ZHYVAGO COFFEE WORKS':'ZHYVAGO COFFEE WORKS OKINAWA','Seaside Cafe 하논':'Seaside Cafe Hanon 北谷','The Orion Brasserie & Table (크리스마스 디너)':'オリオンホテル モトブ リゾート&スパ','키시모토 식당':'きしもと食堂 本部町渡久地','키시모토 식당 야에다케점':'きしもと食堂 八重岳店','야에젠':'八重善 本部','YOSHIKA':'YOSHIKA 古宇利島','코우리섬 잭매니':'古宇利島ジャックマニー','카페 후쿠루비':'Cafe フクルビ 古宇利島','cafe CAHAYA BULAN':'cafe CAHAYA BULAN 備瀬','아라가키 젠자이야':'新垣ぜんざい屋 本部','The Orion Brasserie & Table':'オリオンホテル モトブ リゾート&スパ','아지 라쿠다':'味 らく田 本部','이자카야 우미(海)':'居酒屋 海 本部町大浜','아시비나 아웃렛 푸드코트':'沖縄アウトレットモール あしびなー','얏파리 스테이크 아시비나점':'やっぱりステーキ あしびなー店','카이요 식당(海洋食堂)':'海洋食堂 豊見城'};
+const FQ={'오야지노 마구로':'親父のまぐろ 瀬長島ウミカジテラス','타코라이스 카페 키지무나':'タコライスcafe きじむなぁ 瀬長島ウミカジテラス店','MK CAFE':'MK CAFE 瀬長島ウミカジテラス','yukuRu 젤라토':'yukuRu Gelato 瀬長島','이토만 어민 식당':'糸満漁民食堂','겐민 스테이크':'県民ステーキ 糸満','카페 야부사치':'カフェやぶさち 南城','모즈쿠소바 쿤나토우':'もずくそばの店 くんなとぅ','식당 카리카':'食堂かりか 南城','슈리 호리카와':'首里ほりかわ','슈리 이로하테이':'うちなー料理 首里いろは庭','하마베노차야':'浜辺の茶屋 南城','CAVE CAFE':'CAVE CAFE ガンガラーの谷','이나미네 히야시모노':'いなみね冷し物専門店','오션 다이닝 카지나 (이브 디너)':'琉球温泉 瀬長島ホテル','Transit Cafe':'TRANSIT CAFE 北谷',"GORDIE'S":"GORDIE'S 北谷","Chatan Burger Base Atabii's":"Chatan Burger Base Atabii's","HAN'S 미하마점":"HAN'S 美浜店",'타코라이스 카페 키지무나 데포 아일랜드점':'タコライスcafe きじむなぁ デポアイランド店','소바 전문점 하마야':'そば専門店 浜屋 北谷','ZHYVAGO COFFEE WORKS':'ZHYVAGO COFFEE WORKS OKINAWA','Seaside Cafe 하논':'Seaside Cafe Hanon 北谷','The Orion Brasserie & Table (크리스마스 디너)':'オリオンホテル モトブ リゾート&スパ','키시모토 식당':'きしもと食堂 本部町渡久地','키시모토 식당 야에다케점':'きしもと食堂 八重岳店','YOSHIKA':'YOSHIKA 古宇利島','코우리섬 잭매니':'古宇利島ジャックマニー','카페 후쿠루비':'Cafe フクルビ 古宇利島','cafe CAHAYA BULAN':'cafe CAHAYA BULAN 備瀬','아라가키 젠자이야':'新垣ぜんざい屋 本部','The Orion Brasserie & Table':'オリオンホテル モトブ リゾート&スパ','아지 라쿠다':'味 らく田 本部','이자카야 우미(海)':'居酒屋 海 本部町大浜','아시비나 아웃렛 푸드코트':'沖縄アウトレットモール あしびなー','얏파리 스테이크 아시비나점':'やっぱりステーキ あしびなー店','카이요 식당(海洋食堂)':'海洋食堂 豊見城'};
 const TL={"오야지노 마구로": ["3.35", "https://tabelog.com/okinawa/A4704/A470401/47016585/"], "타코라이스 카페 키지무나": ["3.49", "https://tabelog.com/okinawa/A4701/A470103/47016227/"], "MK CAFE": ["3.23", "https://tabelog.com/okinawa/A4704/A470401/47028055/"], "yukuRu 젤라토": ["3.28", "https://tabelog.com/okinawa/A4704/A470401/47016820/"], "이토만 어민 식당": ["3.67", "https://tabelog.com/okinawa/A4704/A470402/47012172/"], "카페 야부사치": ["3.44", "https://tabelog.com/okinawa/A4704/A470403/47001210/"], "모즈쿠소바 쿤나토우": ["3.51", "https://tabelog.com/okinawa/A4704/A470403/47001022/"], "식당 카리카": ["3.44", "https://tabelog.com/okinawa/A4704/A470403/47011198/"], "슈리 호리카와": ["3.58", "https://tabelog.com/okinawa/A4701/A470102/47000466/"], "슈리 이로하테이": ["3.22", "https://tabelog.com/okinawa/A4701/A470102/47000292/"], "하마베노차야": ["3.51", "https://tabelog.com/okinawa/A4704/A470403/47000065/"], "CAVE CAFE": ["3.45", "https://tabelog.com/okinawa/A4704/A470403/47006084/"], "이나미네 히야시모노": ["3.24", "https://tabelog.com/okinawa/A4704/A470402/47014920/"], "Transit Cafe": ["3.41", "https://tabelog.com/okinawa/A4703/A470304/47000959/"], "GORDIE'S": ["3.52", "https://tabelog.com/okinawa/A4703/A470304/47002074/"], "Chatan Burger Base Atabii's": ["3.49", "https://tabelog.com/okinawa/A4703/A470304/47019850/"], "HAN'S 미하마점": ["3.24", "https://tabelog.com/okinawa/A4703/A470304/47009097/"], "타코라이스 카페 키지무나 데포 아일랜드점": ["3.27", "https://tabelog.com/okinawa/A4703/A470304/47007592/"], "소바 전문점 하마야": ["3.51", "https://tabelog.com/okinawa/A4703/A470304/47000013/"], "ZHYVAGO COFFEE WORKS": ["3.54", "https://tabelog.com/okinawa/A4703/A470304/47016552/"], "Seaside Cafe 하논": ["3.48", "https://tabelog.com/okinawa/A4703/A470304/47013037/"], "키시모토 식당": ["3.68", "https://tabelog.com/okinawa/A4702/A470202/47000068/"], "키시모토 식당 야에다케점": ["3.50", "https://tabelog.com/okinawa/A4702/A470202/47000957/"], "야에젠": ["3.35", "https://tabelog.com/okinawa/A4702/A470202/47001523/"], "YOSHIKA": ["3.09", "https://tabelog.com/okinawa/A4702/A470202/47004703/"], "코우리섬 잭매니": ["3.35", "https://tabelog.com/okinawa/A4702/A470202/47025917/"], "카페 후쿠루비": ["3.41", "https://tabelog.com/okinawa/A4702/A470202/47001365/"], "cafe CAHAYA BULAN": ["3.47", "https://tabelog.com/okinawa/A4702/A470202/47005988/"], "아라가키 젠자이야": ["3.56", "https://tabelog.com/okinawa/A4702/A470202/47000155/"], "아지 라쿠다": ["3.09", "https://tabelog.com/okinawa/A4702/A470202/47032433/"], "이자카야 우미(海)": ["3.41", "https://tabelog.com/okinawa/A4702/A470202/47000393/"], "얏파리 스테이크 아시비나점": ["3.05", "https://tabelog.com/okinawa/A4704/A470401/47019885/"], "카이요 식당(海洋食堂)": ["3.48", "https://tabelog.com/okinawa/A4704/A470401/47002594/"]};
 const ff=document.getElementById('ffilters'),fl=document.getElementById('flist');let fsel=0,ftype='',fsort='plan';
 function chipRow(items,get,set){const row=document.createElement('div');row.className='filters';items.forEach(([t,v])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',v===get());b.addEventListener('click',()=>{set(v);row.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderFood()});row.appendChild(b)});ff.appendChild(row)}
@@ -1025,15 +1168,16 @@ const TX={'이토만 어민 식당':'첫날 밤 낯선 길이고 줄 서는 인�
 function access(f){const c=FA[f.n];const day=DAYS[f.day-1];if(!c||!day)return null;let d=1e9;[...new Set(day.route)].forEach(k=>{const p=P[k];const x=km([p.lat,p.lon],c);if(x<d)d=x});
   const walk=Math.round(d*1.3/4.5*60),car=Math.max(5,Math.round(d*1.3/30*60/5)*5);
   if(TX[f.n])return{k:'tx',car,why:TX[f.n]};if(walk<=30)return{k:'walk',walk};return{k:'car',car}}
-function uberTo(lat,lon,name){return `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${lat}&dropoff[longitude]=${lon}&dropoff[nickname]=${encodeURIComponent(name)}`}
-function uber(f){const c=FA[f.n];return uberTo(c[0],c[1],f.n)}
+const ADDR={'이토만 어민 식당':'沖縄県糸満市西崎町4-17','겐민 스테이크':'沖縄県糸満市阿波根1361-1','키시모토 식당':'沖縄県国頭郡本部町渡久地5','아라가키 젠자이야':'沖縄県国頭郡本部町渡久地11-2','아지 라쿠다':'沖縄県国頭郡本部町大浜859-1','이자카야 우미(海)':'沖縄県国頭郡本部町大浜874-13'};
+function uberTo(lat,lon,name,addr){return `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${lat}&dropoff[longitude]=${lon}&dropoff[nickname]=${encodeURIComponent(name)}${addr?'&dropoff[formatted_address]='+encodeURIComponent(addr):''}`}
+function uber(f){const c=FA[f.n];return uberTo(c[0],c[1],f.n,ADDR[f.n])}
 function stayKey(day){return ({1:'senaga',2:'senaga',3:'orion',4:'orion'})[day]}
-function uberHome(day){const k=stayKey(day);if(!k)return '';const p=P[k];const nm=k==='senaga'?'琉球温泉 瀬長島ホテル':'オリオンホテル モトブ';return uberTo(p.lat,p.lon,nm)}
+function uberHome(day){const k=stayKey(day);if(!k)return '';const p=P[k];const nm=k==='senaga'?'琉球温泉 瀬長島ホテル':'オリオンホテル モトブ';return uberTo(p.lat,p.lon,nm,k==='senaga'?'沖縄県豊見城市瀬長174-5':'沖縄県国頭郡本部町備瀬148-1')}
 function accHtml(f){const a=access(f);if(!a)return '';
   if(a.k==='walk')return `<span class="pill acw">도보 약 ${a.walk}분</span>`;
   if(a.k==='car')return `<span class="pill">차 약 ${a.car}분 · 주차 쉬움</span>`;
   return `<span class="pill acc">택시·우버 권장</span>`}
-function txHtml(f){const a=access(f);if(!a||a.k!=='tx')return '';const h=uberHome(f.day);const hn=stayKey(f.day)==='senaga'?'세나가지마 호텔':'오리온 호텔';return `<p class="txn">${esc(a.why)}</p><div class="txb"><a class="fgo" href="${uber(f)}" target="_blank" rel="noopener">가는 길: Uber 택시 ↗</a>${h?`<a class="fgo" href="${h}" target="_blank" rel="noopener">돌아올 때: ${hn}로 ↗</a>`:''}</div><p class="txn2">돌아올 때는 가게 직원에게 「タクシーを呼んでください(택시 불러 주세요)」라고 부탁해도 돼요.</p>`}
+function txHtml(f){const a=access(f);if(!a||a.k!=='tx')return '';const h=uberHome(f.day);const hn=stayKey(f.day)==='senaga'?'세나가지마 호텔':'오리온 호텔';return `<p class="txn">${esc(a.why)}</p>${ADDR[f.n]?`<p class="addr"><b>기사님께 보여 줄 주소</b> ${ADDR[f.n]}</p>`:''}<div class="txb"><a class="fgo" href="${uber(f)}" target="_blank" rel="noopener">가는 길: Uber 택시 ↗</a>${h?`<a class="fgo" href="${h}" target="_blank" rel="noopener">돌아올 때: ${hn}로 ↗</a>`:''}</div><p class="txn2">돌아올 때는 가게 직원에게 「タクシーを呼んでください(택시 불러 주세요)」라고 부탁해도 돼요.</p>`}
 function renderFood(){
   let list=FOOD.filter(f=>(!fsel||f.day===fsel)&&(!ftype||f.t===ftype));
   const dist=f=>LOC.pos&&FA[f.n]?km(LOC.pos,FA[f.n]):null;
@@ -1043,7 +1187,7 @@ renderFood();
 
 /* ---------- checklist ---------- */
 const CHK=[
-  ['예약',['항공권: 트리니티항공 TW281 / TW282','세나가지마 호텔 2박 (아고다, 12/20 전 무료 취소)','오리온 호텔 모토부 2박 (카모아, 12/4 전 무료 취소)','렌터카: 원즈 렌터카 (카모아, 12/17 전 무료 취소)','세나가지마 호텔 다다미 이불 2채 준비 확인 완료','원즈 렌터카에 ETC 카드·배정 차량 문의','12/24 이브 디너: 카지나 18:30 예약 완료 (크리스마스 메뉴는 11월에 확인)','12/25 크리스마스 디너: 오리온 17:30 예약 완료 (4인 32,000엔 현장 결제)','나키진 성터 (12/26 오후, 예약 불필요, 입장료 1,000엔)','츄라우미 입장권 구매 완료 (WAUG, 성인 4장, 1/4까지 유효)','슈리성 정전 내부 관람 예약 완료 (12/24 11:00~11:29, Webket 성인 4장)']],
+  ['예약',['항공권: 트리니티항공 TW281 / TW282','세나가지마 호텔 2박 (아고다, 12/20 전 무료 취소)','오리온 호텔 모토부 2박 (카모아, 12/4 전 무료 취소)','렌터카: 원즈 렌터카 (카모아, 12/17 전 무료 취소)','세나가지마 호텔 다다미 이불 2채 준비 (호텔 메일로 확인 완료)','원즈 렌터카에 ETC 카드·배정 차량 문의','12/24 이브 디너: 카지나 18:30 예약 완료 (크리스마스 메뉴는 11월에 확인)','12/25 크리스마스 디너: 오리온 17:30 예약 완료 (4인 32,000엔 현장 결제)','나키진 성터 (12/26 오후, 예약 불필요, 입장료 1,000엔)','츄라우미 입장권 구매 완료 (WAUG, 성인 4장, 1/4까지 유효)','슈리성 정전 내부 관람 예약 완료 (12/24 11:00~11:29, Webket 성인 4장)']],
   ['출발 전 준비',['국제운전면허증 발급 완료','여권, 한국 운전면허증 원본','Visit Japan Web 입국·세관 QR 등록','여행자보험 가입 완료 (4인, 보장 기간 연장함)','데이터 넉넉한 eSIM 또는 포켓 와이파이','구글맵 오키나와 본섬 오프라인 지도 저장','휴대폰 거치대·충전 케이블 세트','엔화 현금 1인 1만~2만 엔','바람막이 · 얇은 니트 · 가벼운 패딩 조끼','걷기 편한 신발','11자형 플러그 어댑터 (일본 100V)']]
 ];
 
