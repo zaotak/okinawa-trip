@@ -334,12 +334,13 @@ img{max-width:100%}
 .sosnote{margin:0;font-size:12.5px;color:var(--muted)}
 .phh{font-family:var(--f-body);font-size:15px;font-weight:600;margin:8px 0 0}
 .phh span{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:6px}
-.phg{grid-column:1/-1;margin:10px 0 0;font-size:13.5px;color:var(--muted);font-weight:600;scroll-margin-top:70px}
+.phg{margin:0;font-size:13.5px;color:var(--muted);font-weight:600;scroll-margin-top:70px}
 .phnav{display:flex;gap:6px;flex-wrap:wrap}.phnav a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--surface)}
-.phgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.phgrid button{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:grid;gap:3px}
-.phgrid button b{font-size:14px}
-.phgrid button span{font-size:12px;color:var(--muted)}
+.phgrid{display:grid;gap:10px}
+.phbtns{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:8px}
+.phbtns button{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:grid;gap:3px}
+.phbtns button b{font-size:14px}
+.phbtns button span{font-size:12px;color:var(--muted)}
 #phview{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px}
 #phview[hidden]{display:none}
 .phbox{box-sizing:border-box;min-width:0;max-width:100%;background:#fff;color:#111;border-radius:16px;padding:22px 18px;width:min(520px,100%);display:grid;gap:10px;text-align:center}
@@ -357,6 +358,19 @@ img{max-width:100%}
 .dlywarn{color:var(--accent);font-weight:600}
 .fcard .addr{font-size:12.5px;margin:0}
 .fcard .addr b{font-weight:600}
+.foldbar{margin-top:40px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.foldbar button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
+section.block[data-fold]{margin-top:28px}
+[data-ft]{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
+[data-ft]::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;margin-right:4px;transition:transform .2s;flex:0 0 auto}
+.folded > [data-ft]::after,.folded > .shead [data-ft]::after{transform:rotate(-45deg)}
+section.block.folded > :not(.shead){display:none!important}
+section.block.folded > .shead p{display:none}
+section.block > .shead h2[data-ft]{flex:1 1 100%}
+.soscard.folded > :not([data-ft]){display:none}
+.phset.folded > .phbtns{display:none}
+.phg small{font-size:12px;font-weight:400;color:var(--muted)}
+.phset{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
 </style>
 </head>
 <body>
@@ -399,6 +413,7 @@ img{max-width:100%}
   <div class="panel" id="panel" aria-live="polite"></div>
 </div>
 
+<div class="foldbar"><span>제목을 누르면 접고 펼 수 있어요. 상태는 이 휴대폰에 기억돼요.</span><button type="button" id="foldopen">모두 펴기</button><button type="button" id="foldclose">모두 접기</button></div>
 <section class="block" id="budget">
   <div class="shead"><h2>예산</h2><p>환율과 예산 수준을 바꾸면 합계가 다시 계산됩니다. 숙소·항공은 크리스마스 주간이라 예약 시점에 따라 폭이 큽니다.</p></div>
   <div class="budget">
@@ -461,7 +476,7 @@ img{max-width:100%}
 <section class="block" id="sos">
   <div class="shead"><h2>비상·운전 도움말</h2><p>사고, 고장, 말이 안 통할 때 여기만 보면 됩니다. 전화번호는 누르면 바로 걸려요.</p></div>
   <div class="sosgrid">
-    <div class="soscard must"><h3>사고가 나면 (접촉 사고도 똑같이)</h3><ol>
+    <div class="soscard must" data-fold="sos-accident"><h3 data-ft>사고가 나면 (접촉 사고도 똑같이)</h3><ol>
       <li><b>안전 먼저.</b> 비상등을 켜고 가족은 가드레일 밖으로. 뒤차에 알리기.</li>
       <li><b>110 경찰에 꼭 신고.</b> 경찰 사고 확인이 없으면 렌터카 보험이 적용되지 않을 수 있어요. 아래 '사고' 일본어 카드를 보여 주세요.</li>
       <li>다친 사람이 있으면 <b>119</b>(구급).</li>
@@ -469,7 +484,7 @@ img{max-width:100%}
       <li>상대 차 번호판·면허증·보험 사진, 현장 사진을 찍어 두기.</li>
       <li>현장에서 돈을 주고받거나 합의서에 서명하지 않기. 처리는 경찰과 렌터카 회사에 맡기기.</li>
       <li>여행자보험(카카오페이손해보험)은 카카오톡에서 사고를 접수해요.</li></ol></div>
-    <div class="soscard"><h3>전화</h3><div class="tels">
+    <div class="soscard" data-fold="sos-tel"><h3 data-ft>전화</h3><div class="tels">
       <a href="tel:110"><b>110</b><span>경찰 (사고·도난)</span></a>
       <a href="tel:119"><b>119</b><span>구급차·화재</span></a>
       <a href="tel:09047787919"><b>090-4778-7919</b><span>원즈 렌터카 긴급 다이얼 (고장·사고·키 분실)</span></a>
@@ -478,7 +493,7 @@ img{max-width:100%}
       <a href="tel:+81927710461"><b>+81-92-771-0461</b><span>주후쿠오카 총영사관 대표 (오키나와 관할)</span></a>
       <a href="tel:+82232100404"><b>+82-2-3210-0404</b><span>영사콜센터 24시간 (서울)</span></a>
     </div><p class="sosnote">원즈 렌터카는 카카오톡(hitosy)과 LINE(@580okidm)으로도 연락돼요. 고장·펑크·배터리 방전도 긴급 다이얼로.</p></div>
-    <div class="soscard"><h3>일본 도로에서 꼭 알 것</h3><ul>
+    <div class="soscard" data-fold="sos-road"><h3 data-ft>일본 도로에서 꼭 알 것</h3><ul>
       <li><b>止まれ</b>(빨간 역삼각형) = 완전히 멈췄다가 출발. 일본 단속 1순위예요.</li>
       <li><b>버스 전용차로</b>: 나하 시내 58번·330번 국도 등은 평일 출퇴근 시간(대략 7:30~9:00, 17:30~19:00) 버스만 다녀요. 바닥의 「バス専用」 글씨와 파란 표지판을 보면 옆 차로로.</li>
       <li><b>노란 실선</b> = 차선 변경·추월 금지.</li>
@@ -487,7 +502,7 @@ img{max-width:100%}
       <li><b>음주운전</b>은 한 잔도 안 돼요. 차를 가져갔다면 운전대행(運転代行)을 불러요.</li>
       <li><b>주차 위반 딱지</b>를 받으면 숨기지 말고 반납 때 렌터카 직원에게 보여 주세요. 경찰서·은행에서 납부해요.</li>
       <li>사슴·고양이 같은 동물, 오토바이가 갑자기 끼어드는 북부 국도는 천천히.</li></ul></div>
-    <div class="soscard"><h3>주유 (반납 전 가득)</h3><ul>
+    <div class="soscard" data-fold="sos-gas"><h3 data-ft>주유 (반납 전 가득)</h3><ul>
       <li><b>가는 곳</b>: 카네히데 SS 우에타점(かねひでSS上田店), 7~21시. 아시비나에서 영업소 가는 길, 영업소까지 차로 5분.</li>
       <li>직원이 넣어 주는 곳(풀 서비스)이면 일본어 카드 <b>'가득 주유'</b>를 보여 주면 끝.</li>
       <li>셀프면 화면에서 <b>レギュラー</b>(빨간 손잡이, 일반유) → <b>満タン</b>(가득) → 결제 → 정전기 패드 터치 → 주유.</li>
@@ -523,7 +538,6 @@ img{max-width:100%}
     <li><a href="https://www.asoview.com/note/5793" target="_blank" rel="noopener">세나가지마 호텔 용신의 탕</a></li>
     <li><a href="https://www.walkerplus.com/spot/ar1047s12213/e_list.html" target="_blank" rel="noopener">아시비나 아웃렛 영업시간</a></li>
     <li><a href="https://www.okinawaobaksa.com/info/?p=6917" target="_blank" rel="noopener">한국인 국제운전면허증 안내</a></li>
-    <li><a href="https://rent.toyota.co.jp/ko/pricelist_minivanwagon.aspx" target="_blank" rel="noopener">토요타 렌터카 특별요금 기간</a></li>
     <li><a href="https://www.his-j.com/okinawa/op/activity/detail/?opid=1354" target="_blank" rel="noopener">동남식물낙원 일루미네이션</a></li>
   </ul>
 </footer>
@@ -1134,7 +1148,7 @@ const PH_FOOD=[
 ];
 PHG.push(['호텔',PH_HOTEL.map((x,i)=>PH.push(x)-1)]);PHG.push(['식당',PH_FOOD.map((x,i)=>PH.push(x)-1)]);
 (function(){const g=document.getElementById('phgrid');if(!g)return;
-  g.innerHTML=PHG.map(([t,ix])=>`<h4 class="phg" id="ph-${t}">${t}</h4>`+ix.map(i=>{const p=PH[i];return `<button type="button" data-ph="${i}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></button>`}).join('')).join('');
+  g.innerHTML=PHG.map(([t,ix])=>`<div class="phset" data-fold="ph-${t}" id="ph-${t}"><h4 class="phg" data-ft>${t} <small>${ix.length}장</small></h4><div class="phbtns">`+ix.map(i=>{const p=PH[i];return `<button type="button" data-ph="${i}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></button>`}).join('')+'</div></div>').join('');
   const v=document.getElementById('phview');
   g.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{const p=PH[+b.dataset.ph];document.getElementById('phja').textContent=p[1];document.getElementById('phyo').textContent=p[2];document.getElementById('phko').textContent=p[3];v.hidden=false;document.getElementById('phclose').focus()}));
   document.getElementById('phclose').addEventListener('click',()=>{v.hidden=true});
@@ -1250,6 +1264,27 @@ const TIPS=[
 document.getElementById('tips').innerHTML=TIPS.map(([h,p,m])=>`<div class="tip${m?' must':''}"><h3>${h}</h3><p>${p.trim()}</p></div>`).join('');
 
 initSync();renderNotes();if(store.get('okn-loc')==='1')startLoc();
+
+/* ---------- fold / unfold (remembered per phone) ---------- */
+(function(){
+  const DEFOLD={budget:1,food:1,checklist:1,drive:1,'sos-road':1,'sos-gas':1,'ph-운전·비상':1,'ph-호텔':1,'ph-식당':1};
+  let F={};try{F=JSON.parse(store.get('okn-fold')||'{}')}catch(e){}
+  const isF=k=>k in F?!!F[k]:!!DEFOLD[k];
+  document.querySelectorAll('section.block').forEach(sec=>{if(sec.id==='guide')return;sec.dataset.fold=sec.id;const h=sec.querySelector('.shead h2');if(h)h.setAttribute('data-ft','')});
+  const els=[...document.querySelectorAll('[data-fold]')];
+  function apply(el){const k=el.dataset.fold,f=isF(k);el.classList.toggle('folded',f);const t=el.querySelector('[data-ft]');if(t){t.setAttribute('aria-expanded',String(!f));t.setAttribute('role','button');t.tabIndex=0}}
+  function toggle(el){const k=el.dataset.fold;F[k]=!isF(k);store.set('okn-fold',JSON.stringify(F));apply(el)}
+  els.forEach(el=>{apply(el);const t=el.querySelector('[data-ft]');if(!t)return;
+    t.addEventListener('click',e=>{if(e.target.closest('a,button:not([data-ft])'))return;toggle(el)});
+    t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(el)}})});
+  const all=v=>{els.forEach(el=>{F[el.dataset.fold]=v});store.set('okn-fold',JSON.stringify(F));els.forEach(apply)};
+  document.getElementById('foldopen').addEventListener('click',()=>all(false));
+  document.getElementById('foldclose').addEventListener('click',()=>all(true));
+  // links into folded areas open them
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;
+    let el=t.closest('[data-fold]');while(el){if(isF(el.dataset.fold)){F[el.dataset.fold]=false;apply(el)}el=el.parentElement&&el.parentElement.closest('[data-fold]')}
+    store.set('okn-fold',JSON.stringify(F))},true);
+})();
 })();
 </script>
 
