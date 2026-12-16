@@ -237,6 +237,9 @@ footer ul{margin:8px 0 0;padding-left:18px;columns:2 260px}
 .famkey .fk-msg{margin:0;font-size:13px}
 .famkey .fk-msg.err{color:var(--warn)}
 .famkey .fk-help{margin:0;font-size:12.5px;color:var(--muted)}
+.famkey.ok form,.famkey.ok .fk-help,.famkey.ok .fk-msg{display:none}
+.famkey.ok{padding:10px 14px}
+.famkey .fk-badge{font:inherit;font-size:13px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:0;border-radius:99px;padding:3px 10px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style>
@@ -765,7 +768,10 @@ function setSync(st){SYNC.state=st;const e=document.getElementById('syncst');if(
 function parseKey(s){s=String(s||'').trim();try{const c=new URL(s).searchParams.get('trip');if(c)s=c}catch(e){}const m=s.match(/okn-[a-z0-9]{10,}/i);return m?m[0].toLowerCase():null}
 function renderFk(){const e=document.getElementById('fkst');if(!e)return;const k=store.get('okn-trip');
   const st={live:'✓ 가족과 연결됨',connecting:'연결 중…',offline:'오프라인',badkey:'⚠ 키가 맞지 않아요',nocode:'아직 넣지 않았어요',local:'연결 안 됨'}[SYNC.state]||'';
-  e.innerHTML=(k?`<span class="num" style="color:var(--muted)">${k.slice(0,7)}…${k.slice(-3)}</span> · `:'')+`<span class="sync ${SYNC.state}">${st}</span>`}
+  const ok=SYNC.state==='live'||(k&&SYNC.state==='offline');const box=document.getElementById('famkey');
+  if(box)box.classList.toggle('ok',!!ok&&!box.classList.contains('edit'));
+  e.innerHTML=ok?`<button type="button" class="fk-badge" id="fkbadge" title="눌러서 키 바꾸기">✓ 가족과 연결됨</button>`:`<span class="sync ${SYNC.state}">${st}</span>`;
+  const bd=document.getElementById('fkbadge');if(bd)bd.onclick=()=>{box.classList.add('edit');box.classList.remove('ok')}}
 const FBV='13.2.0';let FBAPP=null;
 function fbApp(){if(FBAPP)return FBAPP;FBAPP=(async()=>{const cfg=window.TRIP_CONFIG.firebase;
   const appm=await import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app.js`);const app=appm.initializeApp(cfg);
