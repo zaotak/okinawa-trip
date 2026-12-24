@@ -574,7 +574,7 @@ section.block > .shead h2[data-ft]{flex:1 1 100%}
       <li><b>주차 위반 딱지</b>를 받으면 숨기지 말고 반납 때 렌터카 직원에게 보여 주세요. 경찰서·은행에서 납부해요.</li>
       <li>사슴·고양이 같은 동물, 오토바이가 갑자기 끼어드는 북부 국도는 천천히.</li></ul></div>
     <div class="soscard" data-fold="sos-gas"><h3 data-ft>주유 (반납 전 가득)</h3><ul>
-      <li><b>가는 곳</b>: 카네히데 SS 우에타점(かねひでSS上田店), 7~21시. 아시비나에서 영업소 가는 길, 영업소까지 차로 5분.</li>
+      <li><b>가는 곳</b>: 카네히데 SS 우에타점(かねひでSS上田店), 7~21시. 점심 식당에서 영업소 가는 길, 영업소까지 차로 5분.</li>
       <li>직원이 넣어 주는 곳(풀 서비스)이면 일본어 카드 <b>'가득 주유'</b>를 보여 주면 끝.</li>
       <li>셀프면 화면에서 <b>レギュラー</b>(빨간 손잡이, 일반유) → <b>満タン</b>(가득) → 결제 → 정전기 패드 터치 → 주유.</li>
       <li>영수증은 반납 때 보여 달라고 할 수 있으니 챙기기.</li></ul>
@@ -635,6 +635,7 @@ const P={
   shuri:{n:'슈리성',lon:127.719,lat:26.217,side:'r'},
   nanjo:{n:'남부 카페',lon:127.788,lat:26.145,side:'r'},
   ashibinaa:{n:'아시비나 아웃렛',lon:127.661,lat:26.155,side:'r'},
+  hiko:{n:'히코 (장어덮밥)',lon:127.6631,lat:26.1757,side:'l'},
   chatan:{n:'아메리칸 빌리지',lon:127.754,lat:26.316,side:'l'},
   manzamo:{n:'만좌모',lon:127.851,lat:26.505,side:'l'},
   orion:{n:'오리온 호텔·츄라우미',lon:127.877,lat:26.698,side:'l'},
@@ -643,7 +644,7 @@ const P={
   nakijin:{n:'나키진 성터',lon:127.929,lat:26.691,side:'r'},
   ones:{n:'원즈 렌터카',lon:127.664,lat:26.175,side:'r'}
 };
-const GQ={airport:'那覇空港 国際線',senaga:'琉球温泉 瀬長島ホテル',shuri:'首里城公園',nanjo:'カフェやぶさち 南城',ashibinaa:'沖縄アウトレットモール あしびなー',ones:'沖縄県豊見城市名嘉地255-2',chatan:'美浜アメリカンビレッジ',manzamo:'万座毛',orion:'オリオンホテル モトブ リゾート&スパ',kishimoto:'きしもと食堂 八重岳店',kouri:'古宇利大橋',nakijin:'今帰仁城跡'};
+const GQ={hiko:'彦 豊見城店',airport:'那覇空港 国際線',senaga:'琉球温泉 瀬長島ホテル',shuri:'首里城公園',nanjo:'カフェやぶさち 南城',ashibinaa:'沖縄アウトレットモール あしびなー',ones:'沖縄県豊見城市名嘉地255-2',chatan:'美浜アメリカンビレッジ',manzamo:'万座毛',orion:'オリオンホテル モトブ リゾート&スパ',kishimoto:'きしもと食堂 八重岳店',kouri:'古宇利大橋',nakijin:'今帰仁城跡'};
 const gplace=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const gmap=q=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(q);
 const coast=[[127.680,26.080],[127.720,26.085],[127.760,26.110],[127.795,26.135],[127.830,26.165],[127.815,26.195],[127.790,26.215],[127.810,26.245],[127.840,26.275],[127.880,26.290],[127.950,26.320],[127.900,26.340],[127.870,26.370],[127.900,26.410],[127.950,26.420],[127.990,26.450],[128.010,26.500],[128.060,26.540],[128.110,26.590],[128.150,26.640],[128.200,26.700],[128.240,26.760],[128.280,26.830],[128.260,26.870],[128.230,26.850],[128.190,26.800],[128.150,26.760],[128.100,26.720],[128.040,26.668],[127.985,26.655],[127.960,26.680],[127.930,26.708],[127.900,26.720],[127.870,26.712],[127.860,26.690],[127.865,26.665],[127.870,26.645],[127.890,26.625],[127.930,26.605],[127.960,26.590],[127.940,26.560],[127.900,26.530],[127.860,26.510],[127.820,26.480],[127.780,26.455],[127.720,26.445],[127.715,26.410],[127.740,26.370],[127.750,26.330],[127.745,26.300],[127.720,26.270],[127.700,26.240],[127.675,26.215],[127.650,26.200],[127.640,26.170],[127.660,26.140],[127.665,26.110]];
@@ -703,10 +704,10 @@ const DAYS=[
    ['16:45','호텔 복귀 (약 15분)','이동','','orion'],
    ['17:30','에메랄드 비치 일몰 산책','관광','호텔 앞','orion','エメラルドビーチ 本部'],
    ['19:00','저녁: 호텔 또는 모토부 읍내','식사','짐은 저녁에 미리 싸두기','orion']]},
- {id:'day5',d:'12/27',w:'일',title:'느긋하게 내려와 귀국',stay:'',route:['orion','ashibinaa','ones','airport'],
+ {id:'day5',d:'12/27',w:'일',title:'느긋하게 내려와 귀국',stay:'',route:['orion','hiko','ones','airport'],
   rows:[['오전','조식, 짐 정리','휴식','체크아웃 11:00, 정산은 전날 밤에','orion'],
    ['10:00','체크아웃, 남쪽으로 출발 (약 1시간 50분)','이동','허다 IC → 도미구스쿠·나카치 IC','orion'],
-   ['11:50','점심·마지막 쇼핑: 아시비나 아웃렛','쇼핑','렌터카 영업소에서 차로 5분','ashibinaa'],
+   ['11:50','점심: 히코 도미구스쿠점 (장어덮밥)','식사','우나주·히츠마부시. 일요일 11:30~15:00, 렌터카 영업소까지 차로 5분. 주차장은 도착 전에 지도로 확인','hiko','彦 豊見城店'],
    ['12:40','카네히데 SS 우에타점에서 가득 주유','이동','Full to Full 조건. 영업소까지 5분, 영수증 챙기기. 아래 비상 칸의 \'가득 주유\' 카드를 보여 주면 끝','ones','かねひでSS上田店 豊見城市渡橋名211-1'],
    ['13:00','원즈 렌터카 반납','이동','공항이 아니라 나카치 영업소, 반납 후 셔틀로 공항','ones'],
    ['13:25','나하공항 국제선 수속','이동','남은 기념품은 공항에서','airport'],
@@ -776,7 +777,7 @@ const FA={ // approximate restaurant coordinates (area level)
  'The Orion Brasserie & Table (크리스마스 디너)':[26.6980,127.8775],'키시모토 식당':[26.6601,127.8959],'키시모토 식당 야에다케점':[26.6571,127.9072],'야에젠':[26.6600,127.8900],
  'YOSHIKA':[26.7000,128.0180],'코우리섬 잭매니':[26.7030,128.0230],'카페 후쿠루비':[26.7120,128.0260],'cafe CAHAYA BULAN':[26.7040,127.8790],'아라가키 젠자이야':[26.6607,127.8959],
  'The Orion Brasserie & Table':[26.6980,127.8775],'아지 라쿠다':[26.6542,127.8830],'이자카야 우미(海)':[26.6559,127.8841],
- '아시비나 아웃렛 푸드코트':[26.1550,127.6610],'얏파리 스테이크 아시비나점':[26.1550,127.6610],'카이요 식당(海洋食堂)':[26.1660,127.6740]
+ '아시비나 아웃렛 푸드코트':[26.1550,127.6610],'히코 도미구스쿠점':[26.1757,127.6631],'얏파리 스테이크 아시비나점':[26.1550,127.6610],'카이요 식당(海洋食堂)':[26.1660,127.6740]
 };
 function km(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function fmtKm(d){return d<1?`${Math.round(d*1000/10)*10}m`:`${d<10?d.toFixed(1):Math.round(d)}km`}
@@ -938,7 +939,7 @@ const PK={
  kouri:{r:['코우리 후레아이 광장 주차장','古宇利ふれあい広場 駐車場','다리 건너 바로, 무료. 다리 사진 찍기 좋음'],a:[['하트록(티누 해변) 앞 사설 주차장','ティーヌ浜 駐車場','몇백 엔, 해변에 가까울수록 비쌈. 현금 준비'],['코우리 오션타워 주차장','古宇利オーシャンタワー','전망대 방문객용']]},
  nakijin:{r:['나키진 성터 주차장','今帰仁城跡 駐車場','제1~4 주차장 약 320대 무료라 다른 곳이 필요 없음'],a:[]}
 };
-const ROWPK={'day1-3':'senaga','day2-2':'shuri','day2-4':'yabusachi','day2-5':'hamabe','day2-6':'ashibinaa','day3-2':'chatan','day3-5':'manzamo','day3-7':'orion','day4-1':'churaumi','day4-2':'kishimoto','day4-3':'kouri','day4-4':'nakijin','day5-2':'ashibinaa'};
+const ROWPK={'day1-3':'senaga','day2-2':'shuri','day2-4':'yabusachi','day2-5':'hamabe','day2-6':'ashibinaa','day3-2':'chatan','day3-5':'manzamo','day3-7':'orion','day4-1':'churaumi','day4-2':'kishimoto','day4-3':'kouri','day4-4':'nakijin'};
 function pkHtml(dayId,ri){const p=PK[ROWPK[dayId+'-'+ri]];if(!p)return '';
   return `<div class="pk"><span class="pkb">P</span><span class="pkt"><b>${esc(p.r[0])}</b> · ${esc(p.r[2])}</span><a class="go" href="${gmap(p.r[1])}" target="_blank" rel="noopener">주차장 길찾기 ↗</a>${p.a.length?`<details><summary>다른 주차장 ${p.a.length}곳</summary><ul>${p.a.map(x=>`<li><b>${esc(x[0])}</b> · ${esc(x[2])} <a href="${gmap(x[1])}" target="_blank" rel="noopener">길찾기 ↗</a></li>`).join('')}</ul></details>`:''}</div>`}
 /* ---------- weather (Open-Meteo, no key) ---------- */
@@ -1454,12 +1455,13 @@ const FOOD=[
   {day:4,t:'식사',n:'The Orion Brasserie & Table',u:'https://www.okinawaresort-orion.com/restaurant/brasserie/',a:'오리온 호텔',w:'이날도 연말 특별 뷔페 기간. 전날과 메뉴가 비슷할 수 있음',b:'성인 8,000엔, 오리온 생맥주 무제한',h:'17~21시, TableCheck 예약'},
   {day:4,t:'식사',n:'아지 라쿠다',u:HM,a:'모토부 오하마 · 차 10분',w:'아구 돼지 샤브샤브와 뚝배기 밥. 뷔페가 물릴 때',b:'아구 샤브샤브·가이세키 코스 (저녁 1인 약 1만 엔)',h:'화·수·일 휴무 (12/26 토 영업), 점심은 전날 17시까지 예약'},
   {day:4,t:'식사',n:'이자카야 우미(海)',u:HM,a:'모토부 오하마 · 차 10분',w:'현지인이 가는 아늑한 이자카야. 오키나와 안주를 나눠 먹기 좋음',b:'바다 샐러드, 오징어다리 튀김, 소키 조림',h:'17시~'},
-  {day:5,t:'식사',s:'plan',n:'아시비나 아웃렛 푸드코트',u:'https://www.walkerplus.com/spot/ar1047s12213/e_list.html',a:'도미구스쿠',w:'마지막 쇼핑과 점심을 한 곳에서. 각자 원하는 메뉴',b:'가게마다 다름',h:'10~20시'},
+  {day:5,t:'식사',s:'plan',n:'히코 도미구스쿠점',u:'https://www.google.com/maps/search/?api=1&query=%E5%BD%A6%20%E8%B1%8A%E8%A6%8B%E5%9F%8E%E5%BA%97',a:'도미구스쿠 · 렌터카 영업소 차로 5분',w:'귀국 전 마지막 점심으로 정한 장어집. 좌식 테이블이 있고 차를 계속 새로 따라 줄 만큼 친절하다는 평',b:'우나주(장어덮밥), 히츠마부시 정식',h:'점심 11:30~15:00, 저녁 17:30~21:00 · 일요일 영업'},
+  {day:5,t:'식사',n:'아시비나 아웃렛 푸드코트',u:'https://www.walkerplus.com/spot/ar1047s12213/e_list.html',a:'도미구스쿠',w:'마지막 쇼핑과 점심을 한 곳에서. 각자 원하는 메뉴',b:'가게마다 다름',h:'10~20시'},
   {day:5,t:'식사',n:'얏파리 스테이크 아시비나점',u:RT,a:'아시비나 아웃렛',w:'오키나와 서민 스테이크 체인. 밥·샐러드·수프 리필, 회전 빠름',b:'얏파리 스테이크(용암 구이)',h:'11~20시'},
   {day:5,t:'식사',n:'카이요 식당(海洋食堂)',u:'https://4travel.jp/dm_shisetsu/10599071',a:'나카치 · 렌터카 영업소 근처',w:'두부 가게가 하는 오래된 동네 식당. 오키나와 가정식을 마지막으로',b:'두부 냔부사 700엔대, 두부 찬푸르 670엔, 소키 정식 900엔',h:'타베로그 기준 일요일 휴무 → 12/27(일) 이용 어려움'}
 ];
 
-const FQ={'스시 이치바 미하마':'グルメ回転寿司市場 美浜店 北谷町美浜2-4-5','오야지노 마구로':'親父のまぐろ 瀬長島ウミカジテラス','타코라이스 카페 키지무나':'タコライスcafe きじむなぁ 瀬長島ウミカジテラス店','MK CAFE':'MK CAFE 瀬長島ウミカジテラス','yukuRu 젤라토':'yukuRu Gelato 瀬長島','이토만 어민 식당':'糸満漁民食堂','겐민 스테이크':'県民ステーキ 糸満','카페 야부사치':'カフェやぶさち 南城','모즈쿠소바 쿤나토우':'もずくそばの店 くんなとぅ','식당 카리카':'食堂かりか 南城','슈리 호리카와':'首里ほりかわ','슈리 이로하테이':'うちなー料理 首里いろは庭','하마베노차야':'浜辺の茶屋 南城','CAVE CAFE':'CAVE CAFE ガンガラーの谷','이나미네 히야시모노':'いなみね冷し物専門店','오션 다이닝 카지나 (이브 디너)':'琉球温泉 瀬長島ホテル','Transit Cafe':'TRANSIT CAFE 北谷',"GORDIE'S":"GORDIE'S 北谷","Chatan Burger Base Atabii's":"Chatan Burger Base Atabii's","HAN'S 미하마점":"HAN'S 美浜店",'타코라이스 카페 키지무나 데포 아일랜드점':'タコライスcafe きじむなぁ デポアイランド店','소바 전문점 하마야':'そば専門店 浜屋 北谷','ZHYVAGO COFFEE WORKS':'ZHYVAGO COFFEE WORKS OKINAWA','Seaside Cafe 하논':'Seaside Cafe Hanon 北谷','The Orion Brasserie & Table (크리스마스 디너)':'オリオンホテル モトブ リゾート&スパ','키시모토 식당':'きしもと食堂 本部町渡久地','키시모토 식당 야에다케점':'きしもと食堂 八重岳店','YOSHIKA':'YOSHIKA 古宇利島','코우리섬 잭매니':'古宇利島ジャックマニー','카페 후쿠루비':'Cafe フクルビ 古宇利島','cafe CAHAYA BULAN':'cafe CAHAYA BULAN 備瀬','아라가키 젠자이야':'新垣ぜんざい屋 本部','The Orion Brasserie & Table':'オリオンホテル モトブ リゾート&スパ','아지 라쿠다':'味 らく田 本部','이자카야 우미(海)':'居酒屋 海 本部町大浜','아시비나 아웃렛 푸드코트':'沖縄アウトレットモール あしびなー','얏파리 스테이크 아시비나점':'やっぱりステーキ あしびなー店','카이요 식당(海洋食堂)':'海洋食堂 豊見城'};
+const FQ={'히코 도미구스쿠점':'彦 豊見城店','스시 이치바 미하마':'グルメ回転寿司市場 美浜店 北谷町美浜2-4-5','오야지노 마구로':'親父のまぐろ 瀬長島ウミカジテラス','타코라이스 카페 키지무나':'タコライスcafe きじむなぁ 瀬長島ウミカジテラス店','MK CAFE':'MK CAFE 瀬長島ウミカジテラス','yukuRu 젤라토':'yukuRu Gelato 瀬長島','이토만 어민 식당':'糸満漁民食堂','겐민 스테이크':'県民ステーキ 糸満','카페 야부사치':'カフェやぶさち 南城','모즈쿠소바 쿤나토우':'もずくそばの店 くんなとぅ','식당 카리카':'食堂かりか 南城','슈리 호리카와':'首里ほりかわ','슈리 이로하테이':'うちなー料理 首里いろは庭','하마베노차야':'浜辺の茶屋 南城','CAVE CAFE':'CAVE CAFE ガンガラーの谷','이나미네 히야시모노':'いなみね冷し物専門店','오션 다이닝 카지나 (이브 디너)':'琉球温泉 瀬長島ホテル','Transit Cafe':'TRANSIT CAFE 北谷',"GORDIE'S":"GORDIE'S 北谷","Chatan Burger Base Atabii's":"Chatan Burger Base Atabii's","HAN'S 미하마점":"HAN'S 美浜店",'타코라이스 카페 키지무나 데포 아일랜드점':'タコライスcafe きじむなぁ デポアイランド店','소바 전문점 하마야':'そば専門店 浜屋 北谷','ZHYVAGO COFFEE WORKS':'ZHYVAGO COFFEE WORKS OKINAWA','Seaside Cafe 하논':'Seaside Cafe Hanon 北谷','The Orion Brasserie & Table (크리스마스 디너)':'オリオンホテル モトブ リゾート&スパ','키시모토 식당':'きしもと食堂 本部町渡久地','키시모토 식당 야에다케점':'きしもと食堂 八重岳店','YOSHIKA':'YOSHIKA 古宇利島','코우리섬 잭매니':'古宇利島ジャックマニー','카페 후쿠루비':'Cafe フクルビ 古宇利島','cafe CAHAYA BULAN':'cafe CAHAYA BULAN 備瀬','아라가키 젠자이야':'新垣ぜんざい屋 本部','The Orion Brasserie & Table':'オリオンホテル モトブ リゾート&スパ','아지 라쿠다':'味 らく田 本部','이자카야 우미(海)':'居酒屋 海 本部町大浜','아시비나 아웃렛 푸드코트':'沖縄アウトレットモール あしびなー','얏파리 스테이크 아시비나점':'やっぱりステーキ あしびなー店','카이요 식당(海洋食堂)':'海洋食堂 豊見城'};
 const TL={"오야지노 마구로": ["3.35", "https://tabelog.com/okinawa/A4704/A470401/47016585/"], "타코라이스 카페 키지무나": ["3.49", "https://tabelog.com/okinawa/A4701/A470103/47016227/"], "MK CAFE": ["3.23", "https://tabelog.com/okinawa/A4704/A470401/47028055/"], "yukuRu 젤라토": ["3.28", "https://tabelog.com/okinawa/A4704/A470401/47016820/"], "이토만 어민 식당": ["3.67", "https://tabelog.com/okinawa/A4704/A470402/47012172/"], "카페 야부사치": ["3.44", "https://tabelog.com/okinawa/A4704/A470403/47001210/"], "모즈쿠소바 쿤나토우": ["3.51", "https://tabelog.com/okinawa/A4704/A470403/47001022/"], "식당 카리카": ["3.44", "https://tabelog.com/okinawa/A4704/A470403/47011198/"], "슈리 호리카와": ["3.58", "https://tabelog.com/okinawa/A4701/A470102/47000466/"], "슈리 이로하테이": ["3.22", "https://tabelog.com/okinawa/A4701/A470102/47000292/"], "하마베노차야": ["3.51", "https://tabelog.com/okinawa/A4704/A470403/47000065/"], "CAVE CAFE": ["3.45", "https://tabelog.com/okinawa/A4704/A470403/47006084/"], "이나미네 히야시모노": ["3.24", "https://tabelog.com/okinawa/A4704/A470402/47014920/"], "Transit Cafe": ["3.41", "https://tabelog.com/okinawa/A4703/A470304/47000959/"], "GORDIE'S": ["3.52", "https://tabelog.com/okinawa/A4703/A470304/47002074/"], "Chatan Burger Base Atabii's": ["3.49", "https://tabelog.com/okinawa/A4703/A470304/47019850/"], "HAN'S 미하마점": ["3.24", "https://tabelog.com/okinawa/A4703/A470304/47009097/"], "타코라이스 카페 키지무나 데포 아일랜드점": ["3.27", "https://tabelog.com/okinawa/A4703/A470304/47007592/"], "소바 전문점 하마야": ["3.51", "https://tabelog.com/okinawa/A4703/A470304/47000013/"], "ZHYVAGO COFFEE WORKS": ["3.54", "https://tabelog.com/okinawa/A4703/A470304/47016552/"], "Seaside Cafe 하논": ["3.48", "https://tabelog.com/okinawa/A4703/A470304/47013037/"], "키시모토 식당": ["3.68", "https://tabelog.com/okinawa/A4702/A470202/47000068/"], "키시모토 식당 야에다케점": ["3.50", "https://tabelog.com/okinawa/A4702/A470202/47000957/"], "야에젠": ["3.35", "https://tabelog.com/okinawa/A4702/A470202/47001523/"], "YOSHIKA": ["3.09", "https://tabelog.com/okinawa/A4702/A470202/47004703/"], "코우리섬 잭매니": ["3.35", "https://tabelog.com/okinawa/A4702/A470202/47025917/"], "카페 후쿠루비": ["3.41", "https://tabelog.com/okinawa/A4702/A470202/47001365/"], "cafe CAHAYA BULAN": ["3.47", "https://tabelog.com/okinawa/A4702/A470202/47005988/"], "아라가키 젠자이야": ["3.56", "https://tabelog.com/okinawa/A4702/A470202/47000155/"], "아지 라쿠다": ["3.09", "https://tabelog.com/okinawa/A4702/A470202/47032433/"], "이자카야 우미(海)": ["3.41", "https://tabelog.com/okinawa/A4702/A470202/47000393/"], "얏파리 스테이크 아시비나점": ["3.05", "https://tabelog.com/okinawa/A4704/A470401/47019885/"], "카이요 식당(海洋食堂)": ["3.48", "https://tabelog.com/okinawa/A4704/A470401/47002594/"]};
 const ff=document.getElementById('ffilters'),fl=document.getElementById('flist');let fsel=0,ftype='',fsort='plan';
 function chipRow(items,get,set){const row=document.createElement('div');row.className='filters';items.forEach(([t,v])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',v===get());b.addEventListener('click',()=>{set(v);row.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderFood()});row.appendChild(b)});ff.appendChild(row)}
